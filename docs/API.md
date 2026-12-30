@@ -190,8 +190,8 @@ mutation sendCode($email: String, $phone: String) {
 }
 ```
 
-Provide exactly one of `email` or `phone`. Sends a numeric code to that address
-by email or SMS. Used both for passwordless login and to satisfy a
+Provide exactly one of `email` or `phone`. Sends a code to that address by
+email or SMS. It can have letters as well as digits (live), so do not ask for a number. Used both for passwordless login and to satisfy a
 `requiresOtp` result.
 
 The literal input fields `invite: true`, `source: WEB`, `isNewCode: true` match
@@ -515,7 +515,7 @@ query MessageSurveyResultsEntityQuery($entityId: ID!, $messageId: ID!) {
 | `summary.nodes` | The options. Each also has a `count` of votes, which the web app shows only to the sender; do not show it to recipients. |
 | `optionNumber` | How many options one entity may choose in total. |
 | `results.nodes` | The answers. Those with the inbox's `entityId` are the ones already given. |
-| `expired`, `deleted` | The poll takes no more answers. Decode loosely: the types are unconfirmed. |
+| `expired`, `deleted` | The poll takes no more answers. In closed polls, `expired` was `true` and `deleted` was `null` (live). An open or a deleted poll has not been seen, so decode both loosely. |
 | `dateLimit` | The deadline, or null. It holds the sender's **wall-clock time marked as UTC**: show it in UTC, without converting to the device's time zone. |
 
 An option can be chosen when the poll is neither `expired` nor `deleted`, the
@@ -692,10 +692,17 @@ mutation deleteReaction($input: DeleteReactionInput!) {
 | Value | Meaning |
 | --- | --- |
 | `UNREAD_BY_NTF` | Messages the logged-in **user** has not read — the per-user read state (§10.1). |
-| `SCHEDULED` | Scheduled (not yet sent). |
+| `READ` | Messages the logged-in **user** has read: every message of the default list that is not in `UNREAD_BY_NTF`. |
+| `UNREAD` | Like `UNREAD_BY_NTF`, but it can miss some messages. Use `UNREAD_BY_NTF`. |
 | `SENT` | Sent. |
 | `RECEIVED` | Received. |
+| `ARCHIVE` | Archived. The status is `ARCHIVED` (§6.2), but the folder is `ARCHIVE`. |
 | `DELETED` | Deleted. |
+
+Without a folder, the list holds the sent and received messages, but not the
+archived ones. The server accepts these seven values (live) and rejects others, such
+as `ALL`, `ARCHIVED`, `DRAFT` and `SCHEDULED`. Messages that are not yet sent are not
+a folder: the web app lists them with another argument, `messages(status: SCHEDULED)`.
 
 ### 6.2 Message status
 
@@ -1039,9 +1046,9 @@ without a `size`, and accept both `https:` and `data:image/` sources. Load an
 `http:` or `//` source over HTTPS, as browsers do. A picture can be inside a
 link (`<a href="…">`).
 
-A message with a poll seems to carry its flyer this way (concluded from
-screenshots, not confirmed in a response), so show both the pictures of the text
-and the poll.
+A message with a poll can carry its flyer this way (live: `rendered` had an
+`https:` picture that was not in `medias`), so show both the pictures of the text and
+the poll.
 
 A message's page in the web app (read from the web client's routes, not yet
 live-verified) is `https://classapp.com.br/entities/{entityId}/messages/{messageId}`,
@@ -1051,7 +1058,7 @@ where `entityId` is the inbox entity reading it and both ids are `dbId`s.
 
 | Item | Evidence | Notes |
 | --- | --- | --- |
-| `Entity.moments(limit, offset, search, orderBy)` with the selection of §5.6 | live | Returns the feed newest first, pages with offset, and gives the like count and HTML captions. Images display at `uri(size: "w1280")` with usable `width`/`height`. A video moment has not been seen yet, so the video `mimetype` and `thumbnail` are unconfirmed. |
+| `Entity.moments(limit, offset, search, orderBy)` with the selection of §5.6 | live | Returns the feed newest first, pages with offset, and gives the like count and HTML captions. Images display at `uri(size: "w1280")` with usable `width`/`height`. Media had the types `image/jpeg`, `image/png` and `video/mp4`, and every video had a `thumbnail`. |
 | `Organization.features { moments }` | schema | The web app's feature flag for the feed. |
 | `createReaction` / `deleteReaction` (§5.6) | web client only | Input shapes copied from the web client; not probed. |
 

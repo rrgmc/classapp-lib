@@ -190,6 +190,72 @@
     ]
   },
   {
+    "name": "folders",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "messagesPage",
+        "args": { "entityId": 7, "limit": 1, "offset": 0, "folder": "UNREAD_BY_NTF" },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 1, "offset": 0, "labelIds": [], "search": "", "folder": "UNREAD_BY_NTF" },
+            "response": { "body": { "data": { "node": { "messages": { "nodes": [{ "id": 1 }] } } } } }
+          }
+        ],
+        "result": { "messages": [{ "id": 1 }] }
+      },
+      {
+        "call": "messagesPage",
+        "args": { "entityId": 7, "limit": 1, "offset": 0, "folder": "READ" },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 1, "offset": 0, "labelIds": [], "search": "", "folder": "READ" },
+            "response": { "body": { "data": { "node": { "messages": { "nodes": [{ "id": 1 }] } } } } }
+          }
+        ],
+        "result": { "messages": [{ "id": 1 }] }
+      },
+      {
+        "call": "messagesPage",
+        "args": { "entityId": 7, "limit": 1, "offset": 0, "folder": "RECEIVED" },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 1, "offset": 0, "labelIds": [], "search": "", "folder": "RECEIVED" },
+            "response": { "body": { "data": { "node": { "messages": { "nodes": [{ "id": 1 }] } } } } }
+          }
+        ],
+        "result": { "messages": [{ "id": 1 }] }
+      },
+      {
+        "call": "messagesPage",
+        "args": { "entityId": 7, "limit": 1, "offset": 0, "folder": "ARCHIVE" },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 1, "offset": 0, "labelIds": [], "search": "", "folder": "ARCHIVE" },
+            "response": { "body": { "data": { "node": { "messages": { "nodes": [{ "id": 1 }] } } } } }
+          }
+        ],
+        "result": { "messages": [{ "id": 1 }] }
+      },
+      {
+        "call": "messagesPage",
+        "args": { "entityId": 7, "limit": 1, "offset": 0, "folder": "DELETED" },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 1, "offset": 0, "labelIds": [], "search": "", "folder": "DELETED" },
+            "response": { "body": { "data": { "node": { "messages": { "nodes": [{ "id": 1 }] } } } } }
+          }
+        ],
+        "result": { "messages": [{ "id": 1 }] }
+      }
+    ]
+  },
+  {
     "name": "rejected extra fields are not asked for again",
     "token": "tok-test",
     "steps": [

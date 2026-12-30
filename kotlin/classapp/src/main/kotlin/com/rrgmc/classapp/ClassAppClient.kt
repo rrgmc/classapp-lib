@@ -445,7 +445,7 @@ public class ClassAppClient @JvmOverloads constructor(
 
     /**
      * Fetches the polls of message [messageId] as the inbox [entityId] sees them.
-     * The values have not been verified against the live server.
+     * Only closed polls have been seen on the live server.
      */
     public suspend fun polls(messageId: Long, entityId: Long): List<Poll> {
         requireEntity(entityId)

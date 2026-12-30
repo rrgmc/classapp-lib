@@ -13,11 +13,16 @@ import (
 type MessageFolder string
 
 const (
+	// FolderUnreadByNotification holds what the logged-in user has not read.
 	FolderUnreadByNotification MessageFolder = "UNREAD_BY_NTF"
-	FolderScheduled            MessageFolder = "SCHEDULED"
-	FolderSent                 MessageFolder = "SENT"
-	FolderReceived             MessageFolder = "RECEIVED"
-	FolderDeleted              MessageFolder = "DELETED"
+	// FolderRead holds what the logged-in user has read.
+	FolderRead     MessageFolder = "READ"
+	FolderSent     MessageFolder = "SENT"
+	FolderReceived MessageFolder = "RECEIVED"
+	// FolderArchived holds the archived messages, which a listing without a
+	// folder leaves out.
+	FolderArchived MessageFolder = "ARCHIVE"
+	FolderDeleted  MessageFolder = "DELETED"
 )
 
 // MessageStatus is the per-user status applied to messages with

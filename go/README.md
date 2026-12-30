@@ -91,6 +91,26 @@ package examples show both ways. The library stores no credentials.
 | `WithUserAgent` | override the `User-Agent` header |
 | `WithBatchSize` | override how many message IDs one status mutation carries (50) |
 
+## Checking against the real server
+
+`classapp-check` runs the read operations with your account and reports what works.
+Run it in the repository root, in a macOS or Linux terminal:
+
+```sh
+go run ./go/cmd/classapp-check
+```
+
+It asks for your email and password, and for the code that ClassApp sends by email
+when the account needs one. It saves only the access token, as one line of text in
+`local/classapp-token`, and uses it until it expires. Git ignores that folder, and
+only you can read the file. The token gives access to your account, so do not share
+it. To forget it, delete the file. `-token-file` sets another place.
+
+Apart from logging in, the command changes nothing: it refuses to send mutations,
+opens only messages that are already read, and compares the unread messages before
+and after. The report has no names, ids or message text. `-scan` sets how many
+messages of each inbox it looks at (200).
+
 ## Changes from `classapputil`
 
 - Every id is an `int64`.

@@ -95,7 +95,7 @@ func (n surveyNode) poll(entityID int64) Poll {
 // Polls returns the polls attached to a message, as the inbox entityID sees
 // them. Message.SurveysCount tells whether a listed message has any.
 //
-// The values have not been verified against the live API (docs/API.md 5.4.2).
+// Only closed polls have been seen on the live API (docs/API.md 5.4.2).
 func (c *Client) Polls(ctx context.Context, entityID, messageID int64) ([]Poll, error) {
 	if entityID == 0 {
 		return nil, errEntityRequired

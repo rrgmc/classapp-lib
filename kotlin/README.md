@@ -109,6 +109,14 @@ The build needs JDK 17 or later. The tests run the shared cases of
 [`spec/`](../spec/README.md). `Operations.kt` is generated: change `spec/operations`
 and run `go run ./tools/gen` in the repository root.
 
+To also test the read operations against the real server, first log in with
+[`classapp-check`](../go/README.md#checking-against-the-real-server), which saves the
+token. The test changes nothing and opens only messages that are already read.
+
+```sh
+./gradlew :classapp:test --tests '*LiveServerTest' -PtokenFile=../local/classapp-token
+```
+
 ## Changes from `classapptriage`
 
 - The packages are `com.rrgmc.classapp` and `com.rrgmc.classapp.triage`.
