@@ -3,16 +3,10 @@
   <!-- A message bubble holding code: braces around three typing dots, one per language
        (Go, Kotlin, Swift). Original artwork, not ClassApp's logo. favdir finds this file by its
        name and shows it as the folder's icon, so keep it legible at 16 px and use only plain
-       shapes and gradients: Qt's SVG reader ignores clip-path and filters. -->
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0f766e"/>
-      <stop offset="1" stop-color="#134e4a"/>
-    </linearGradient>
-  </defs>
-  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+       shapes: Qt's SVG reader ignores clip-path and filters. -->
+  <rect width="256" height="256" rx="56" fill="#015edb"/>
   <path fill="#ffffff" d="M128,36 C192,36 228,64 228,113 C228,162 192,190 128,190 Q122,190 116,189.6 Q100,210 76,220 Q66,223 69,213 Q74,197 70,180 C42,168 28,145 28,113 C28,64 64,36 128,36 Z"/>
-  <g fill="none" stroke="#134e4a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#015edb" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
     <path d="M80,72 Q66,72 66,86 V100 Q66,114 53,114 Q66,114 66,128 V142 Q66,156 80,156"/>
     <path d="M176,72 Q190,72 190,86 V100 Q190,114 203,114 Q190,114 190,128 V142 Q190,156 176,156"/>
   </g>
