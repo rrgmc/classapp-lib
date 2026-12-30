@@ -1,6 +1,4 @@
-<img src="docs/icon.svg" alt="classapp-lib icon: a message bubble with code braces around three dots, one per language" width="96" align="right">
-
-# classapp-lib
+# <img src="docs/icon.svg" alt="classapp-lib icon: a message bubble with code braces around three dots, one per language" width="48" align="absmiddle"> classapp-lib
 
 Unofficial Go, Kotlin and Java client libraries for
 [ClassApp](https://www.classapp.com.br), the app that Brazilian schools use to
