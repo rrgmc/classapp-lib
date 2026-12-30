@@ -37,17 +37,17 @@ final class StubServer: Sendable {
 
     /// Forgets the responses that no request took, and returns how many there were.
     func discardResponses() -> Int {
-        state.withLock {
-            defer { $0.responses = [] }
-            return $0.responses.count
+        state.withLock { state in
+            defer { state.responses = [] }
+            return state.responses.count
         }
     }
 
     /// The requests since the last call.
     func takeRequests() -> [Request] {
-        state.withLock {
-            defer { $0.requests = [] }
-            return $0.requests
+        state.withLock { state in
+            defer { state.requests = [] }
+            return state.requests
         }
     }
 
