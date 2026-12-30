@@ -31,6 +31,9 @@ subprojects {
         targetCompatibility = JavaVersion.VERSION_17
         withSourcesJar()
     }
+    tasks.withType<Jar>().configureEach {
+        from(rootProject.layout.projectDirectory.file("../LICENSE")) { into("META-INF") }
+    }
     tasks.withType<Test>().configureEach {
         // The shared test cases (see spec/README.md).
         val spec = rootProject.layout.projectDirectory.dir("../spec")
@@ -43,6 +46,12 @@ subprojects {
             pom {
                 name.set(project.name)
                 url.set("https://github.com/rrgmc/classapp-lib")
+                licenses {
+                    license {
+                        name.set("MIT")
+                        url.set("https://opensource.org/license/mit")
+                    }
+                }
             }
         }
     }

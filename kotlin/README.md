@@ -120,6 +120,10 @@ and run `go run ./tools/gen` in the repository root.
 - Each client remembers on its own whether the server rejects the undocumented
   message fields.
 
+## License
+
+[MIT](../LICENSE)
+
 ## Author
 
 Rangel Reale <realerangel@gmail.com>
