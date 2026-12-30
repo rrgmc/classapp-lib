@@ -106,7 +106,8 @@ class SpecCasesTest(@Suppress("unused") private val name: String, private val ca
 
         val sent = server.requestCount - before
         assertEquals("$at: number of requests (${outcome.exceptionOrNull()})", step.exchanges.size, sent)
-        step.exchanges.forEach { check(server.takeRequest(), it, at) }
+        val token = case.token.takeIf { step.call !in loginCalls }
+        step.exchanges.forEach { check(server.takeRequest(), it, token, at) }
         discardSpareResponse(server)
 
         val error = outcome.exceptionOrNull()
@@ -135,11 +136,11 @@ class SpecCasesTest(@Suppress("unused") private val name: String, private val ca
         server.takeRequest()
     }
 
-    private fun check(request: RecordedRequest, want: Exchange, at: String) {
+    private fun check(request: RecordedRequest, want: Exchange, token: String?, at: String) {
         val url = request.requestUrl!!
         assertEquals(at, "POST", request.method)
         assertEquals(at, "application/json", request.getHeader("Content-Type"))
-        assertEquals(at, case.token?.let { "Bearer $it" }, request.getHeader("Authorization"))
+        assertEquals(at, token?.let { "Bearer $it" }, request.getHeader("Authorization"))
         assertEquals(at, ClassAppClient.DEFAULT_CLIENT_ID, url.queryParameter("client_id"))
         assertEquals(at, "-180", url.queryParameter("tz_offset"))
         assertEquals(at, "pt", url.queryParameter("locale"))
@@ -211,6 +212,9 @@ class SpecCasesTest(@Suppress("unused") private val name: String, private val ca
 
     companion object {
         private val specDir = File(System.getProperty("classapp.spec"))
+
+        /** The calls that never carry a token. */
+        private val loginCalls = setOf("authenticationMethod", "loginWithPassword", "sendCode", "loginWithCode")
 
         /** Strict, so that a misspelled field does not weaken a case. */
         private val json = Json { encodeDefaults = true }

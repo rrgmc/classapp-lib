@@ -38,7 +38,8 @@ internal class Operation(val name: String, val document: String)
  * Client for the GraphQL endpoint of the ClassApp web app, which docs/API.md of
  * this repository describes. It is safe for concurrent use.
  *
- * [token] is the bearer access token; it is null only for the login flow.
+ * [token] is the bearer access token. Only the login calls work without one, and
+ * they never send it.
  *
  * Every method raises a [ClassAppException] when it fails. Java code can use
  * [BlockingClassAppClient] instead.
@@ -75,15 +76,27 @@ public class ClassAppClient @JvmOverloads constructor(
      * Runs a GraphQL operation and decodes its `data` with [serializer]. The
      * `errors` envelope is decoded before the HTTP status is checked, because
      * ClassApp reports GraphQL errors with non-200 statuses.
+     *
+     * The login calls pass a null [token]: they never carry it.
      */
-    private suspend fun <T> execute(operation: Operation, variables: JsonObject, serializer: KSerializer<T>): T {
+    private suspend fun <T> execute(
+        operation: Operation,
+        variables: JsonObject,
+        serializer: KSerializer<T>,
+        token: String? = this.token,
+    ): T {
         // Raise the exception outside withContext: in debug mode it would throw a
         // copy whose cause is the original exception instead of the IOException.
-        val result = withContext(Dispatchers.IO) { runCatching { request(operation, variables, serializer) } }
+        val result = withContext(Dispatchers.IO) { runCatching { request(operation, variables, serializer, token) } }
         return result.getOrThrow()
     }
 
-    private suspend fun <T> request(operation: Operation, variables: JsonObject, serializer: KSerializer<T>): T {
+    private suspend fun <T> request(
+        operation: Operation,
+        variables: JsonObject,
+        serializer: KSerializer<T>,
+        token: String?,
+    ): T {
         val body = buildJsonObject {
             put("operationName", operation.name)
             put("query", operation.document)
@@ -606,7 +619,7 @@ public class ClassAppClient @JvmOverloads constructor(
     /** Reports how [contact] is expected to log in. Optional. */
     public suspend fun authenticationMethod(contact: Contact): AuthMethod {
         val vars = buildJsonObject { put(contact) }
-        val data = execute(Operations.GET_AUTHENTICATION_METHOD, vars, AuthMethodData.serializer())
+        val data = execute(Operations.GET_AUTHENTICATION_METHOD, vars, AuthMethodData.serializer(), token = null)
         return data.getAuthenticationMethod.let { AuthMethod(it.authenticationMethod, it.isNewUser) }
     }
 
@@ -622,13 +635,14 @@ public class ClassAppClient @JvmOverloads constructor(
                 put("password", password)
             }
         }
-        val data = execute(Operations.PASSWORD_AUTHENTICATE, vars, PasswordData.serializer()).passwordAuthenticate
+        val data = execute(Operations.PASSWORD_AUTHENTICATE, vars, PasswordData.serializer(), token = null)
+            .passwordAuthenticate
         return data.user.result(data.requiresOtp)
     }
 
     /** Requests a one-time login code for [contact], by email or SMS. */
     public suspend fun sendCode(contact: Contact) {
-        run(Operations.SEND_CODE, buildJsonObject { put(contact) })
+        execute(Operations.SEND_CODE, buildJsonObject { put(contact) }, JsonElement.serializer(), token = null)
     }
 
     /** Completes a login with the code received after [sendCode]. */
@@ -640,7 +654,8 @@ public class ClassAppClient @JvmOverloads constructor(
                 put("address", contact.address)
             }
         }
-        return execute(Operations.CODE_AUTHENTICATE, vars, CodeData.serializer()).codeAuthenticate.user.result(false)
+        return execute(Operations.CODE_AUTHENTICATE, vars, CodeData.serializer(), token = null)
+            .codeAuthenticate.user.result(false)
     }
 
     @Serializable

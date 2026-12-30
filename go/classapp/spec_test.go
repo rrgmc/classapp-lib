@@ -110,13 +110,15 @@ func runSpecCase(t *testing.T, tc specCase) {
 	if tc.BatchSize > 0 {
 		opts = append(opts, WithBatchSize(tc.BatchSize))
 	}
-	// newClient, unlike New, also builds the client of the login flow.
+	// newClient, unlike New, also accepts a case without a token.
 	client, err := newClient(tc.Token, opts...)
+	assert.NilError(t, err)
+	auth, err := NewAuthenticator(opts...)
 	assert.NilError(t, err)
 
 	for i, step := range tc.Steps {
-		srv.expect(step.Exchanges)
-		result, err := callSpec(t.Context(), client, step.Call, step.Args)
+		srv.expect(step.Exchanges, slices.Contains(loginCalls, step.Call))
+		result, err := callSpec(t.Context(), client, auth, step.Call, step.Args)
 		assert.Check(t, cmp.Equal(srv.pending(), 0), "step %d: some requests were not sent", i)
 
 		if step.Error != nil {
@@ -142,10 +144,12 @@ func runSpecCase(t *testing.T, tc specCase) {
 	}
 }
 
+// loginCalls are the calls that never carry a token.
+var loginCalls = []string{"authenticationMethod", "loginWithPassword", "sendCode", "loginWithCode"}
+
 // callSpec makes one call and returns its result in the shape spec/README.md
 // describes, ready to be marshaled.
-func callSpec(ctx context.Context, c *Client, call string, a specArgs) (any, error) {
-	auth := &Authenticator{client: c}
+func callSpec(ctx context.Context, c *Client, auth *Authenticator, call string, a specArgs) (any, error) {
 	contact := Contact(a.Contact)
 	switch call {
 	case "viewer":
@@ -276,6 +280,7 @@ type specServer struct {
 
 	mu    sync.Mutex
 	queue []specExchange
+	login bool
 }
 
 func newSpecServer(t *testing.T, token string) *specServer {
@@ -286,10 +291,10 @@ func newSpecServer(t *testing.T, token string) *specServer {
 	return s
 }
 
-func (s *specServer) expect(exchanges []specExchange) {
+func (s *specServer) expect(exchanges []specExchange, login bool) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.queue = exchanges
+	s.queue, s.login = exchanges, login
 }
 
 func (s *specServer) pending() int {
@@ -313,7 +318,7 @@ func (s *specServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	s.queue = s.queue[1:]
 
 	wantAuth := ""
-	if s.token != "" {
+	if s.token != "" && !s.login {
 		wantAuth = "Bearer " + s.token
 	}
 	query := r.URL.Query()

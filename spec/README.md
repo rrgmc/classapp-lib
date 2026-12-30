@@ -43,7 +43,7 @@ calls against a stub server.
 
 | Field | Meaning |
 | --- | --- |
-| `token` | The access token of the client. Without it, the case tests a login call. |
+| `token` | The access token of the client. Without it, the case tests a login call. A login call does not use it. |
 | `batchSize` | How many message ids one request may carry. Optional; the default is 50. |
 | `call`, `args` | The method to call and its arguments (see "Calls"). |
 | `exchanges` | The requests that the call must send, in order, and the response to each. No other request may arrive. |
@@ -56,7 +56,9 @@ On every request the runner also checks:
 
 - the method `POST` and the header `Content-Type: application/json`;
 - the query parameters `client_id`, `tz_offset=-180` and `locale=pt`;
-- the header `Authorization: Bearer <token>`, or its absence without a `token`.
+- the header `Authorization: Bearer <token>`, or its absence without a `token` and on
+  the login calls: `authenticationMethod`, `loginWithPassword`, `sendCode` and
+  `loginWithCode`.
 
 ### Comparing results
 
