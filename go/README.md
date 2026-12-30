@@ -7,7 +7,7 @@ Two packages:
   [`docs/TRIAGE.md`](../docs/TRIAGE.md).
 
 ```sh
-go get github.com/rrgmc/classapp-lib
+go get github.com/rrgmc/classapp-lib/go/classapp
 ```
 
 While the repository is private, set `GOPRIVATE=github.com/rrgmc/*` first.
