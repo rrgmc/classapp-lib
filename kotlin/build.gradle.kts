@@ -39,6 +39,11 @@ subprojects {
         val spec = rootProject.layout.projectDirectory.dir("../spec")
         inputs.dir(spec).withPathSensitivity(PathSensitivity.RELATIVE)
         systemProperty("classapp.spec", spec.asFile.canonicalPath)
+        // -PtokenFile=<path> also runs the tests against the real server.
+        (findProperty("tokenFile") as String?)?.let {
+            systemProperty("classapp.tokenFile", rootProject.file(it).path)
+            outputs.upToDateWhen { false }
+        }
     }
     extensions.configure<PublishingExtension> {
         publications.create<MavenPublication>("maven") {
