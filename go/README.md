@@ -68,6 +68,9 @@ package examples show both ways. The library stores no credentials.
   `Unread` belong to the recipient entity, so all guardians of a student share
   them. Use `UnreadMessageIDs`.
 - **`URI` of an image is a low-resolution version.** Use `DisplayURI`.
+- **Pictures can be inside the text.** They are `<img>` elements in `Body()`, not in
+  `Medias`, so an HTML-to-text conversion loses them. See
+  [`docs/API.md`](../docs/API.md) §10.4 for how to load them.
 - **A message may have no body.** One that carries only a report, such as a menu,
   has an empty `Body()`: show its `Reports`.
 - **A report can hold the answers of other recipients.** Narrow them with

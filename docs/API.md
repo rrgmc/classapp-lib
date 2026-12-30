@@ -1035,7 +1035,13 @@ Apps should both display and open `original` for images, falling back to
 Pictures inside a message's HTML (web client only): the web app's editor
 inserts them as `<img src="…">` and replaces pasted `data:image/…` sources with
 the address of an uploaded file. It shows `rendered` as is, so load the `src`
-without a `size`, and accept both `https:` and `data:image/` sources.
+without a `size`, and accept both `https:` and `data:image/` sources. Load an
+`http:` or `//` source over HTTPS, as browsers do. A picture can be inside a
+link (`<a href="…">`).
+
+A message with a poll seems to carry its flyer this way (concluded from
+screenshots, not confirmed in a response), so show both the pictures of the text
+and the poll.
 
 A message's page in the web app (read from the web client's routes, not yet
 live-verified) is `https://classapp.com.br/entities/{entityId}/messages/{messageId}`,

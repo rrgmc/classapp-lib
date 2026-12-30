@@ -271,6 +271,41 @@
     ]
   },
   {
+    "name": "pictures inside the body are left as they are",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "message",
+        "args": { "entityId": 5, "id": 42 },
+        "exchanges": [
+          {
+            "operation": "entity-message",
+            "variables": { "entityId": 5, "id": 42 },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 5,
+                    "message": {
+                      "id": 42,
+                      "content": "",
+                      "rendered": "<p>Festival</p><p><a href=\"https://example.com/more\"><img src=\"https://example.com/flyer.png?a=1&amp;b=2\"></a></p><p><img src=\"data:image/png;base64,iVBORw0KGgo=\"></p>",
+                      "medias": { "nodes": [] }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "body": "<p>Festival</p><p><a href=\"https://example.com/more\"><img src=\"https://example.com/flyer.png?a=1&amp;b=2\"></a></p><p><img src=\"data:image/png;base64,iVBORw0KGgo=\"></p>",
+          "medias": []
+        }
+      }
+    ]
+  },
+  {
     "name": "report values of every shape",
     "token": "tok-test",
     "steps": [
