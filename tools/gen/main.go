@@ -41,6 +41,7 @@ type target struct {
 // targets lists the generated file of each language.
 var targets = []target{
 	{path: "go/classapp/operations_gen.go", render: renderGo},
+	{path: "kotlin/classapp/src/main/kotlin/com/rrgmc/classapp/Operations.kt", render: renderKotlin},
 }
 
 func main() {
