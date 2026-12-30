@@ -122,7 +122,9 @@ Authentication yields a **bearer access token** (`accessToken`) used in the
 `refreshToken`; the web client uses it to renew the access token (the renewal
 mutation is not documented here).
 
-All authentication mutations run **without** an `Authorization` header.
+All authentication mutations run **without** an `Authorization` header, even when
+the client already has a token: a 401 then means a rejected credential, not an
+expired session.
 
 The account may authenticate by **password**, by a **one-time code** (sent to
 email/SMS), or a password login may additionally require a one-time code
