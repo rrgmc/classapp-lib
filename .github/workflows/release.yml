@@ -23,6 +23,11 @@ jobs:
 
   # Component release jobs (see release-component-*.yml) go here; add each to publish's needs.
 
+  # The Go library: gofmt, go vet and go test, since master has no CI at this stage.
+  go:
+    needs: check
+    uses: RangelReale/personal-ai-rules/.github/workflows/go-ci.yml@v1.15.0
+
   # Component kotlin (JVM libraries): its build command with the tag's version. It attaches no
   # file, since JitPack builds the libraries from the tag, also with JDK 17.
   kotlin:
@@ -41,7 +46,7 @@ jobs:
         run: cd kotlin && ./gradlew build -PlibVersion="$VERSION"
 
   publish:
-    needs: [check, kotlin]
+    needs: [check, go, kotlin]
     permissions:
       contents: write
     uses: RangelReale/personal-ai-rules/.github/workflows/release-publish.yml@v1.15.0
