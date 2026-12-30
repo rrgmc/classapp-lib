@@ -9,8 +9,9 @@ Two plain JVM libraries (Java 17 bytecode), for Android apps and other programs:
 
 ## Installation
 
-There is no release yet. The build is prepared for [JitPack](https://jitpack.io),
-which builds a library from a release tag:
+[JitPack](https://jitpack.io) builds the libraries from a
+[release](https://github.com/rrgmc/classapp-lib/releases) tag. Replace `<tag>` with
+one, such as `v0.1.0`:
 
 ```kotlin
 repositories {
@@ -22,8 +23,9 @@ dependencies {
 }
 ```
 
-Until then, run `./gradlew -PlibVersion=0.1.0 publishToMavenLocal` in this folder
-and use `mavenLocal()` as the repository, with `0.1.0` as the tag.
+To try a version that is not released, run
+`./gradlew -PlibVersion=0.0.0-dev publishToMavenLocal` in this folder and use
+`mavenLocal()` as the repository, with `0.0.0-dev` as the tag.
 
 ## Usage
 
