@@ -1,0 +1,5 @@
+[
+  { "name": "an unknown list", "rules": { "routin": [] } },
+  { "name": "an unknown rule field", "rules": { "routine": [{ "name": "r", "label": ["x"] }] } },
+  { "name": "a wrong type", "rules": { "routine": [{ "name": "r", "labels": "x" }] } }
+]

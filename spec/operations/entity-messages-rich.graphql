@@ -1,0 +1,39 @@
+# entity-messages plus the undocumented fields behind the row icons of the
+# official app. Clients fall back to entity-messages when it is rejected.
+# docs/API.md §10.2.
+query EntityMessagesQuery($entityId: ID!, $limit: Int, $offset: Int, $folder: EntityMessagesFolder, $search: String, $labelIds: [ID], $recipientIds: [Int]) {
+  node(id: $entityId) {
+    ... on Entity {
+      id: dbId
+      messages(limit: $limit, offset: $offset, folder: $folder, search: $search, labelIds: $labelIds, recipientIds: $recipientIds) {
+        nodes {
+          id: dbId
+          summary
+          statusText
+          status
+          type
+          created
+          sentAt
+          pin
+          public
+          recipientsCount
+          imagesCount
+          videosCount
+          audiosCount
+          filesCount
+          unread
+          surveysCount
+          chargesCount
+          reportsCount
+          formsCount
+          commitmentsCount
+          entity { id: dbId fullname disabled picture { uri id: dbId key } }
+          user { id: dbId fullname }
+          toEntity { id: dbId fullname status }
+          label { id: dbId title color }
+        }
+        pageInfo { hasPreviousPage hasNextPage }
+      }
+    }
+  }
+}

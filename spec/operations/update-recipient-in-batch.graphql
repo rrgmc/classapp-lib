@@ -1,0 +1,7 @@
+# Marks messages read, unread, archived or unarchived.
+# docs/API.md §5.5.
+mutation updateRecipientInBatch($input: updateRecipientInBatchInput!) {
+  updateRecipientInBatch(input: $input) {
+    clientMutationId
+  }
+}

@@ -1,8 +1,14 @@
 # classapp-lib
 
 Client libraries for the [ClassApp](https://www.classapp.com.br)
-school-communication API, in several programming languages. No library is here
-yet: Go and Java/Kotlin come first, then Swift and maybe C++.
+school-communication API, in several programming languages.
+
+| Language | Status | Source |
+| --- | --- | --- |
+| Go | Available | [`go/`](go) ([README](go/README.md)) |
+| Java/Kotlin | Planned | |
+| Swift | Planned | |
+| C++ | Maybe later | |
 
 > **Unofficial.** This project is not affiliated with, endorsed by or supported
 > by ClassApp. It uses the undocumented GraphQL endpoint of the ClassApp web app,
@@ -14,6 +20,16 @@ yet: Go and Java/Kotlin come first, then Swift and maybe C++.
   far and how each finding was established.
 - [`docs/TRIAGE.md`](docs/TRIAGE.md): the rules that split an inbox into
   Important and Routine messages, and their portable JSON format.
+- [`spec/`](spec/README.md): the queries that every library sends, and the test
+  cases that every library must pass.
+
+## Development
+
+```sh
+go run ./tools/gen    # after a change in spec/operations
+go vet ./...
+go test -race ./...
+```
 
 ## Author
 

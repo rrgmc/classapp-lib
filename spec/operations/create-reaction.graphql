@@ -1,0 +1,7 @@
+# Likes a moment.
+# docs/API.md §5.6.
+mutation createReaction($input: CreateReactionInput!) {
+  createReaction(input: $input) {
+    clientMutationId
+  }
+}

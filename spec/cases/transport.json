@@ -1,0 +1,104 @@
+[
+  {
+    "name": "a GraphQL error is read before the HTTP status",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "viewer",
+        "exchanges": [
+          {
+            "operation": "viewer",
+            "response": { "status": 400, "body": { "errors": [{ "message": "Invalid request", "name": "GraphQLError" }] } }
+          }
+        ],
+        "error": { "kind": "graphql", "message": "Invalid request" }
+      }
+    ]
+  },
+  {
+    "name": "a GraphQL error with status 200 and partial data",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "labels",
+        "args": { "entityId": 5 },
+        "exchanges": [
+          {
+            "operation": "entity-labels",
+            "variables": { "entityId": 5, "limit": 100 },
+            "response": { "body": { "errors": [{ "message": "Not authorized" }], "data": { "node": null } } }
+          }
+        ],
+        "error": { "kind": "graphql", "message": "Not authorized" }
+      }
+    ]
+  },
+  {
+    "name": "an expired session",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "viewer",
+        "exchanges": [
+          { "operation": "viewer", "response": { "status": 401, "body": { "errors": [{ "message": "Not authorized" }] } } }
+        ],
+        "error": { "kind": "unauthorized" }
+      }
+    ]
+  },
+  {
+    "name": "an expired session without a GraphQL body",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "viewer",
+        "exchanges": [{ "operation": "viewer", "response": { "status": 401, "text": "<html>unauthorized</html>" } }],
+        "error": { "kind": "unauthorized" }
+      }
+    ]
+  },
+  {
+    "name": "a gateway error",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "viewer",
+        "exchanges": [{ "operation": "viewer", "response": { "status": 502, "text": "<html>bad gateway</html>" } }],
+        "error": { "kind": "httpStatus", "status": 502 }
+      }
+    ]
+  },
+  {
+    "name": "status 200 without JSON",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "viewer",
+        "exchanges": [{ "operation": "viewer", "response": { "text": "<html>sign in to the network</html>" } }],
+        "error": { "kind": "invalidResponse" }
+      }
+    ]
+  },
+  {
+    "name": "status 200 without data",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "viewer",
+        "exchanges": [{ "operation": "viewer", "response": { "body": {} } }],
+        "error": { "kind": "invalidResponse" }
+      }
+    ]
+  },
+  {
+    "name": "data of another shape",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "viewer",
+        "exchanges": [{ "operation": "viewer", "response": { "body": { "data": { "viewer": { "id": "not-a-number" } } } } }],
+        "error": { "kind": "decode" }
+      }
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+# One page of the moments feed. It leaves out the arguments that would mark the
+# listed moments read.
+# docs/API.md §5.6.
+query EntityMomentsQuery($entityId: ID!, $limit: Int, $offset: Int, $search: String, $orderBy: [EntityMomentsOrder]) {
+  node(id: $entityId) {
+    ... on Entity {
+      id: dbId
+      moments(limit: $limit, offset: $offset, search: $search, orderBy: $orderBy) {
+        nodes {
+          id: dbId
+          created
+          content
+          type
+          entity { id: dbId fullname disabled picture { uri id: dbId key } }
+          reaction(entityId: $entityId) { type }
+          reactions { totalCount }
+          medias { nodes { id: dbId mimetype uri original: uri(size: "w1280") thumbnail origName width height } }
+        }
+        pageInfo { hasPreviousPage hasNextPage }
+      }
+    }
+  }
+}

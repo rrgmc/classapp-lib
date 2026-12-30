@@ -1,0 +1,7 @@
+# Answers a poll. An answer can't be undone.
+# docs/API.md §5.4.2.
+mutation createSurveyResult($input: CreateSurveyResultInput!) {
+  createSurveyResult(input: $input) {
+    clientMutationId
+  }
+}

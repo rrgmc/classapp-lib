@@ -1,0 +1,38 @@
+# One message as its recipient sees it: rendered body and reports. Clients fall
+# back to message when it is rejected.
+# docs/API.md §5.4.1.
+query EntityMessageQuery($entityId: ID!, $id: ID!) {
+  node(id: $entityId) {
+    ... on Entity {
+      id: dbId
+      message(id: $id) {
+        id: dbId
+        subject
+        content
+        rendered
+        summary
+        statusText
+        pin
+        public
+        recipientsCount
+        created
+        sentAt
+        entity { id: dbId fullname disabled picture { uri id: dbId key } }
+        user { id: dbId fullname }
+        toEntity { id: dbId fullname status }
+        label { id: dbId title color }
+        tags(limit: 40) { nodes { id: dbId name } }
+        medias { nodes { id: dbId type uri original: uri(size: "w1280") filename key size thumbnail width height } }
+        reports(limit: 40) {
+          nodes {
+            id: dbId
+            name
+            results(orderBy: { column: ID }, limit: 200) {
+              nodes { reportFieldId entityId name type value }
+            }
+          }
+        }
+      }
+    }
+  }
+}

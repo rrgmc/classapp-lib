@@ -1,0 +1,7 @@
+# Sends a one-time code by email or SMS.
+# docs/API.md §3.3.
+mutation sendCode($email: String, $phone: String) {
+  sendCode(input: {email: $email, phone: $phone, invite: true, source: WEB, isNewCode: true}) {
+    __typename
+  }
+}

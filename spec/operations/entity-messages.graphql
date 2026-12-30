@@ -1,0 +1,32 @@
+# One page of an inbox, with the documented fields only.
+# docs/API.md §5.3.
+query EntityMessagesQuery($entityId: ID!, $limit: Int, $offset: Int, $folder: EntityMessagesFolder, $search: String, $labelIds: [ID], $recipientIds: [Int]) {
+  node(id: $entityId) {
+    ... on Entity {
+      id: dbId
+      messages(limit: $limit, offset: $offset, folder: $folder, search: $search, labelIds: $labelIds, recipientIds: $recipientIds) {
+        nodes {
+          id: dbId
+          summary
+          statusText
+          status
+          type
+          created
+          sentAt
+          pin
+          public
+          recipientsCount
+          imagesCount
+          videosCount
+          audiosCount
+          filesCount
+          entity { id: dbId fullname disabled picture { uri id: dbId key } }
+          user { id: dbId fullname }
+          toEntity { id: dbId fullname status }
+          label { id: dbId title color }
+        }
+        pageInfo { hasPreviousPage hasNextPage }
+      }
+    }
+  }
+}

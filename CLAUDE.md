@@ -1,0 +1,35 @@
+# CLAUDE.md
+
+Client libraries for the undocumented ClassApp (classapp.com.br) GraphQL API, one
+folder per language, all built on the same specification.
+
+- `docs/API.md`: the API. `docs/TRIAGE.md`: the triage rules and their JSON format.
+- `spec/`: the GraphQL documents and the shared test cases (see `spec/README.md`).
+- `tools/gen`: copies the documents into each library.
+- `go/`: `classapp` (client) and `triage`. The Go module is the repository root, so that
+  one `vX.Y.Z` tag versions every language.
+
+## Commands
+
+```sh
+go run ./tools/gen    # after a change in spec/operations; commit the result
+gofmt -l go tools
+go vet ./...
+go test -race ./...
+```
+
+## Conventions
+
+- Change behavior in this order: `docs/`, then `spec/`, then every library. A library's own
+  tests cover only what the shared cases can't express.
+- Record what you find out about the API in `docs/API.md` §10, marked live, schema-only or
+  web client only.
+- Never commit credentials, tokens or personal data: no real names, schools, ids, emails or
+  phone numbers. Use placeholders such as `123456789` and `ana@example.com`. The web
+  `client_id` is ClassApp's public one and is committed on purpose.
+- Never hard-code entity or label ids: they differ per account.
+- `Package.swift` must go in the repository root when Swift is added: Swift Package Manager
+  does not find it elsewhere.
+- Go: errors start with `classapp:` or `triage:` and wrap with `%w`. Tests use
+  `gotest.tools/v3`: `assert.NilError` and `assert.Assert` for preconditions, `assert.Check`
+  for the rest.
