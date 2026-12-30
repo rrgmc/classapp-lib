@@ -1,0 +1,25 @@
+# The full contents of one message, without an inbox.
+# docs/API.md §5.4.
+query MessageQuery($id: ID!) {
+  node(id: $id) {
+    ... on Message {
+      id: dbId
+      subject
+      content
+      summary
+      statusText
+      pin
+      public
+      recipientsCount
+      created
+      sentAt
+      entity { id: dbId fullname disabled picture { uri id: dbId key } }
+      user { id: dbId fullname }
+      toEntity { id: dbId fullname status }
+      label { id: dbId title color }
+      tags { nodes { id: dbId name } }
+      medias { nodes { id: dbId type uri original: uri(size: "w1280") filename key size thumbnail width height } }
+      links
+    }
+  }
+}

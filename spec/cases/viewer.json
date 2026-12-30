@@ -1,0 +1,102 @@
+[
+  {
+    "name": "the user and their entities",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "viewer",
+        "exchanges": [
+          {
+            "operation": "viewer",
+            "response": {
+              "body": {
+                "data": {
+                  "viewer": {
+                    "id": 1,
+                    "fullname": "Ana",
+                    "email": "ana@example.com",
+                    "phone": null,
+                    "language": "pt",
+                    "created": "2026-01-02T10:00:00.000Z",
+                    "entities": {
+                      "nodes": [
+                        {
+                          "id": 3000000010,
+                          "fullname": "Student",
+                          "type": "STUDENT",
+                          "disabled": false,
+                          "organization": { "id": 5, "fullname": "School" }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "id": 1,
+          "fullname": "Ana",
+          "email": "ana@example.com",
+          "phone": null,
+          "entities": [
+            { "id": 3000000010, "fullname": "Student", "type": "STUDENT", "organization": { "id": 5, "fullname": "School" } }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "the labels of an organization",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "labels",
+        "args": { "entityId": 5 },
+        "exchanges": [
+          {
+            "operation": "entity-labels",
+            "variables": { "entityId": 5, "limit": 100 },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 5,
+                    "organization": {
+                      "id": 6,
+                      "labels": { "nodes": [{ "id": 1, "title": "Alimentação", "color": "f03e3e" }, { "id": 2, "title": "Rotina", "color": null }] }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": [
+          { "id": 1, "title": "Alimentação", "color": "f03e3e" },
+          { "id": 2, "title": "Rotina", "color": null }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "the labels of an unknown entity",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "labels",
+        "args": { "entityId": 5 },
+        "exchanges": [
+          { "operation": "entity-labels", "variables": { "entityId": 5, "limit": 100 }, "response": { "body": { "data": { "node": null } } } }
+        ],
+        "error": { "kind": "notFound" }
+      }
+    ]
+  },
+  {
+    "name": "labels need an entity",
+    "token": "tok-test",
+    "steps": [{ "call": "labels", "args": { "entityId": 0 }, "exchanges": [], "error": { "kind": "invalidArgument" } }]
+  }
+]

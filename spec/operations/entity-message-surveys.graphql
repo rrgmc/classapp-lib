@@ -1,0 +1,25 @@
+# The polls of a message. A query of its own, so that a poll that can't be read
+# never costs the message its body.
+# docs/API.md §5.4.2.
+query MessageSurveyResultsEntityQuery($entityId: ID!, $messageId: ID!) {
+  node(id: $entityId) {
+    ... on Entity {
+      id: dbId
+      message(id: $messageId) {
+        id: dbId
+        surveys(limit: 40) {
+          nodes {
+            id: dbId
+            name
+            expired
+            dateLimit
+            optionNumber
+            deleted
+            summary { nodes { id: dbId value } }
+            results(limit: 1000) { nodes { entityId surveyOptionId } }
+          }
+        }
+      }
+    }
+  }
+}

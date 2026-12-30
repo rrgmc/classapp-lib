@@ -1,0 +1,163 @@
+[
+  {
+    "name": "the polls as the inbox sees them",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "polls",
+        "args": { "entityId": 5, "messageId": 42 },
+        "exchanges": [
+          {
+            "operation": "entity-message-surveys",
+            "variables": { "entityId": 5, "messageId": 42 },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 5,
+                    "message": {
+                      "id": 42,
+                      "surveys": {
+                        "nodes": [
+                          {
+                            "id": 1,
+                            "name": "Class?",
+                            "expired": false,
+                            "dateLimit": "2026-12-20T23:59:00.000Z",
+                            "optionNumber": 2,
+                            "deleted": null,
+                            "summary": {
+                              "nodes": [
+                                { "id": 12, "value": "No" },
+                                { "id": 11, "value": "Yes" },
+                                { "id": 13, "value": "Maybe" }
+                              ]
+                            },
+                            "results": {
+                              "nodes": [{ "entityId": 5, "surveyOptionId": 11 }, { "entityId": 6, "surveyOptionId": 12 }]
+                            }
+                          },
+                          {
+                            "id": 2,
+                            "name": "Old",
+                            "expired": true,
+                            "dateLimit": null,
+                            "optionNumber": 1,
+                            "deleted": false,
+                            "summary": { "nodes": [{ "id": 21, "value": "Yes" }] },
+                            "results": { "nodes": [] }
+                          },
+                          {
+                            "id": 3,
+                            "name": "Gone",
+                            "expired": 0,
+                            "optionNumber": 1,
+                            "deleted": "2026-12-01T10:00:00Z",
+                            "summary": { "nodes": [{ "id": 31, "value": "Yes" }] },
+                            "results": { "nodes": [] }
+                          },
+                          {
+                            "id": 4,
+                            "name": "Answered",
+                            "expired": 0,
+                            "optionNumber": 1,
+                            "deleted": 0,
+                            "summary": { "nodes": [{ "id": 41, "value": "Yes" }] },
+                            "results": { "nodes": [{ "entityId": null, "surveyOptionId": 41 }] }
+                          },
+                          { "id": 5, "name": "No limit given", "summary": { "nodes": [] }, "results": { "nodes": [] } }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": [
+          {
+            "id": 1,
+            "name": "Class?",
+            "options": [{ "id": 11, "value": "Yes" }, { "id": 12, "value": "No" }, { "id": 13, "value": "Maybe" }],
+            "maxChoices": 2,
+            "deadline": "2026-12-20T23:59:00.000Z",
+            "expired": false,
+            "deleted": false,
+            "chosen": [11],
+            "remaining": 1
+          },
+          { "id": 2, "deadline": null, "expired": true, "deleted": false, "chosen": [], "remaining": 0 },
+          { "id": 3, "expired": false, "deleted": true, "remaining": 0 },
+          { "id": 4, "chosen": [41], "remaining": 0 },
+          { "id": 5, "maxChoices": 1, "remaining": 1 }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "a message without polls",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "polls",
+        "args": { "entityId": 5, "messageId": 42 },
+        "exchanges": [
+          {
+            "operation": "entity-message-surveys",
+            "variables": { "entityId": 5, "messageId": 42 },
+            "response": { "body": { "data": { "node": { "id": 5, "message": { "id": 42, "surveys": { "nodes": [] } } } } } }
+          }
+        ],
+        "result": []
+      }
+    ]
+  },
+  {
+    "name": "the polls of an unknown message",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "polls",
+        "args": { "entityId": 5, "messageId": 42 },
+        "exchanges": [
+          {
+            "operation": "entity-message-surveys",
+            "variables": { "entityId": 5, "messageId": 42 },
+            "response": { "body": { "data": { "node": { "id": 5, "message": null } } } }
+          }
+        ],
+        "error": { "kind": "notFound" }
+      }
+    ]
+  },
+  {
+    "name": "polls need an entity",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "polls",
+        "args": { "entityId": 0, "messageId": 42 },
+        "exchanges": [],
+        "error": { "kind": "invalidArgument" }
+      }
+    ]
+  },
+  {
+    "name": "an answer",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "votePoll",
+        "args": { "entityId": 5, "pollId": 1, "optionId": 11 },
+        "exchanges": [
+          {
+            "operation": "create-survey-result",
+            "variables": { "input": { "entityId": 5, "surveyId": 1, "surveyOptionId": 11 } },
+            "response": { "body": { "data": { "createSurveyResult": { "clientMutationId": null } } } }
+          }
+        ]
+      }
+    ]
+  }
+]

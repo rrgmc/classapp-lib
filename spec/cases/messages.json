@@ -1,0 +1,535 @@
+[
+  {
+    "name": "every field of a listed message",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "messagesPage",
+        "args": { "entityId": 7, "limit": 25, "offset": 0 },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 25, "offset": 0, "labelIds": [], "search": "" },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 7,
+                    "messages": {
+                      "nodes": [
+                        {
+                          "id": 1,
+                          "summary": "Passeio",
+                          "statusText": "RECEIVED",
+                          "status": 1,
+                          "type": "MESSAGE",
+                          "created": "2026-01-02T10:00:00.000Z",
+                          "sentAt": "2026-01-02T10:05:00.000Z",
+                          "pin": false,
+                          "public": false,
+                          "recipientsCount": 30,
+                          "imagesCount": 2,
+                          "videosCount": 0,
+                          "audiosCount": 0,
+                          "filesCount": 1,
+                          "unread": 0,
+                          "surveysCount": 1,
+                          "chargesCount": 2,
+                          "reportsCount": 3,
+                          "formsCount": 4,
+                          "commitmentsCount": 5,
+                          "entity": {
+                            "id": 7,
+                            "fullname": "School",
+                            "disabled": false,
+                            "picture": { "uri": "https://example.com/p.jpg", "id": 8, "key": "k" }
+                          },
+                          "user": { "id": 9, "fullname": "Teacher" },
+                          "toEntity": { "id": 10, "fullname": "Student", "status": 1 },
+                          "label": { "id": 11, "title": "Avisos", "color": "f03e3e" }
+                        }
+                      ],
+                      "pageInfo": { "hasPreviousPage": false, "hasNextPage": true }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "messages": [
+            {
+              "id": 1,
+              "summary": "Passeio",
+              "statusText": "RECEIVED",
+              "status": 1,
+              "type": "MESSAGE",
+              "created": "2026-01-02T10:00:00.000Z",
+              "sentAt": "2026-01-02T10:05:00.000Z",
+              "pin": false,
+              "public": false,
+              "recipientsCount": 30,
+              "imagesCount": 2,
+              "videosCount": 0,
+              "audiosCount": 0,
+              "filesCount": 1,
+              "unread": false,
+              "surveysCount": 1,
+              "chargesCount": 2,
+              "reportsCount": 3,
+              "formsCount": 4,
+              "commitmentsCount": 5,
+              "entity": {
+                "id": 7,
+                "fullname": "School",
+                "disabled": false,
+                "picture": { "uri": "https://example.com/p.jpg", "id": 8, "key": "k" }
+              },
+              "user": { "id": 9, "fullname": "Teacher" },
+              "toEntity": { "id": 10, "fullname": "Student", "status": 1 },
+              "label": { "id": 11, "title": "Avisos", "color": "f03e3e" }
+            }
+          ],
+          "pageInfo": { "hasPreviousPage": false, "hasNextPage": true }
+        }
+      }
+    ]
+  },
+  {
+    "name": "loosely typed and missing fields",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "messagesPage",
+        "args": { "entityId": 7, "limit": 25, "offset": 0 },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 25, "offset": 0, "labelIds": [], "search": "" },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 7,
+                    "messages": {
+                      "nodes": [
+                        { "id": 1, "unread": null, "label": null, "sentAt": null },
+                        { "id": 2, "unread": 1 },
+                        { "id": 3, "unread": true }
+                      ],
+                      "pageInfo": { "hasPreviousPage": false, "hasNextPage": false }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "messages": [
+            { "id": 1, "unread": null, "label": null, "sentAt": null },
+            { "id": 2, "unread": true },
+            { "id": 3, "unread": true }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "filters",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "messagesPage",
+        "args": {
+          "entityId": 7,
+          "limit": 10,
+          "offset": 20,
+          "folder": "SENT",
+          "search": "menu",
+          "labelIds": [1, 2],
+          "recipientIds": [3]
+        },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": {
+              "entityId": 7,
+              "limit": 10,
+              "offset": 20,
+              "folder": "SENT",
+              "search": "menu",
+              "labelIds": [1, 2],
+              "recipientIds": [3]
+            },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 7,
+                    "messages": { "nodes": [], "pageInfo": { "hasPreviousPage": false, "hasNextPage": false } }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": { "messages": [], "pageInfo": { "hasNextPage": false } }
+      }
+    ]
+  },
+  {
+    "name": "rejected extra fields are not asked for again",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "messagesPage",
+        "args": { "entityId": 7, "limit": 25, "offset": 0 },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 25, "offset": 0, "labelIds": [], "search": "" },
+            "response": {
+              "status": 400,
+              "body": { "errors": [{ "message": "Cannot query field \"unread\" on type \"Message\"." }] }
+            }
+          },
+          {
+            "operation": "entity-messages",
+            "variables": { "entityId": 7, "limit": 25, "offset": 0, "labelIds": [], "search": "" },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 7,
+                    "messages": { "nodes": [{ "id": 1 }], "pageInfo": { "hasPreviousPage": false, "hasNextPage": false } }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": { "messages": [{ "id": 1 }] }
+      },
+      {
+        "call": "messagesPage",
+        "args": { "entityId": 7, "limit": 25, "offset": 0 },
+        "exchanges": [
+          {
+            "operation": "entity-messages",
+            "variables": { "entityId": 7, "limit": 25, "offset": 0, "labelIds": [], "search": "" },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 7,
+                    "messages": { "nodes": [{ "id": 2 }], "pageInfo": { "hasPreviousPage": false, "hasNextPage": false } }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": { "messages": [{ "id": 2 }] }
+      }
+    ]
+  },
+  {
+    "name": "extra fields that do not decode are not asked for again",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "messagesPage",
+        "args": { "entityId": 7, "limit": 25, "offset": 0 },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 25, "offset": 0, "labelIds": [], "search": "" },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 7,
+                    "messages": {
+                      "nodes": [{ "id": 1, "surveysCount": { "unexpected": true } }],
+                      "pageInfo": { "hasPreviousPage": false, "hasNextPage": false }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "operation": "entity-messages",
+            "variables": { "entityId": 7, "limit": 25, "offset": 0, "labelIds": [], "search": "" },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 7,
+                    "messages": { "nodes": [{ "id": 1 }], "pageInfo": { "hasPreviousPage": false, "hasNextPage": false } }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": { "messages": [{ "id": 1 }] }
+      },
+      {
+        "call": "messagesPage",
+        "args": { "entityId": 7, "limit": 25, "offset": 0 },
+        "exchanges": [
+          {
+            "operation": "entity-messages",
+            "variables": { "entityId": 7, "limit": 25, "offset": 0, "labelIds": [], "search": "" },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 7,
+                    "messages": { "nodes": [], "pageInfo": { "hasPreviousPage": false, "hasNextPage": false } }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": { "messages": [] }
+      }
+    ]
+  },
+  {
+    "name": "other failures keep the extra fields",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "messagesPage",
+        "args": { "entityId": 7, "limit": 25, "offset": 0 },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 25, "offset": 0, "labelIds": [], "search": "" },
+            "response": { "status": 502, "text": "<html>bad gateway</html>" }
+          }
+        ],
+        "error": { "kind": "httpStatus", "status": 502 }
+      },
+      {
+        "call": "messagesPage",
+        "args": { "entityId": 7, "limit": 25, "offset": 0 },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 25, "offset": 0, "labelIds": [], "search": "" },
+            "response": { "status": 401, "body": { "errors": [{ "message": "Not authorized" }] } }
+          }
+        ],
+        "error": { "kind": "unauthorized" }
+      },
+      {
+        "call": "messagesPage",
+        "args": { "entityId": 7, "limit": 25, "offset": 0 },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 25, "offset": 0, "labelIds": [], "search": "" },
+            "response": { "text": "<html>sign in to the network</html>" }
+          }
+        ],
+        "error": { "kind": "invalidResponse" }
+      },
+      {
+        "call": "messagesPage",
+        "args": { "entityId": 7, "limit": 25, "offset": 0 },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 25, "offset": 0, "labelIds": [], "search": "" },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 7,
+                    "messages": { "nodes": [{ "id": 1 }], "pageInfo": { "hasPreviousPage": false, "hasNextPage": false } }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": { "messages": [{ "id": 1 }] }
+      }
+    ]
+  },
+  {
+    "name": "an unknown entity",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "messagesPage",
+        "args": { "entityId": 7, "limit": 25, "offset": 0 },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 25, "offset": 0, "labelIds": [], "search": "" },
+            "response": { "body": { "data": { "node": null } } }
+          }
+        ],
+        "error": { "kind": "notFound" }
+      }
+    ]
+  },
+  {
+    "name": "messages need an entity",
+    "token": "tok-test",
+    "steps": [{ "call": "messagesPage", "args": { "entityId": 0 }, "exchanges": [], "error": { "kind": "invalidArgument" } }]
+  },
+  {
+    "name": "every page of a list",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "messages",
+        "args": { "entityId": 7, "limit": 2, "offset": 0 },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 2, "offset": 0, "labelIds": [], "search": "" },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 7,
+                    "messages": {
+                      "nodes": [{ "id": 1 }, { "id": 2 }],
+                      "pageInfo": { "hasPreviousPage": false, "hasNextPage": true }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 2, "offset": 2, "labelIds": [], "search": "" },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 7,
+                    "messages": {
+                      "nodes": [{ "id": 3 }, { "id": 4 }],
+                      "pageInfo": { "hasPreviousPage": false, "hasNextPage": true }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 2, "offset": 4, "labelIds": [], "search": "" },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 7,
+                    "messages": { "nodes": [{ "id": 5 }], "pageInfo": { "hasPreviousPage": false, "hasNextPage": false } }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": [{ "id": 1 }, { "id": 2 }, { "id": 3 }, { "id": 4 }, { "id": 5 }]
+      }
+    ]
+  },
+  {
+    "name": "an empty page ends the list",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "messages",
+        "args": { "entityId": 7, "limit": 2, "offset": 0 },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 2, "offset": 0, "labelIds": [], "search": "" },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 7,
+                    "messages": {
+                      "nodes": [{ "id": 1 }, { "id": 2 }],
+                      "pageInfo": { "hasPreviousPage": false, "hasNextPage": true }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 2, "offset": 2, "labelIds": [], "search": "" },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 7,
+                    "messages": { "nodes": [], "pageInfo": { "hasPreviousPage": false, "hasNextPage": true } }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": [{ "id": 1 }, { "id": 2 }]
+      }
+    ]
+  },
+  {
+    "name": "the messages that the user has not read",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "unreadMessageIds",
+        "args": { "entityId": 7 },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 50, "offset": 0, "labelIds": [], "search": "", "folder": "UNREAD_BY_NTF" },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 7,
+                    "messages": { "nodes": [{ "id": 11 }], "pageInfo": { "hasPreviousPage": false, "hasNextPage": true } }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 50, "offset": 50, "labelIds": [], "search": "", "folder": "UNREAD_BY_NTF" },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 7,
+                    "messages": { "nodes": [{ "id": 12 }], "pageInfo": { "hasPreviousPage": false, "hasNextPage": false } }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": [11, 12]
+      }
+    ]
+  }
+]

@@ -1,0 +1,401 @@
+[
+  {
+    "name": "without an inbox",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "message",
+        "args": { "id": 42 },
+        "exchanges": [
+          {
+            "operation": "message",
+            "variables": { "id": 42 },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 42,
+                    "subject": "Passeio",
+                    "content": "<p>Oi</p>",
+                    "summary": "Passeio",
+                    "created": "2026-01-02T10:00:00.000Z",
+                    "entity": { "id": 7, "fullname": "School" },
+                    "label": null,
+                    "tags": { "nodes": [{ "id": 1, "name": "4B" }] },
+                    "medias": {
+                      "nodes": [
+                        {
+                          "id": 9,
+                          "type": "IMAGE",
+                          "uri": "https://example.com/y.jpg",
+                          "original": "https://example.com/y-w1280.jpg",
+                          "filename": "y.jpg",
+                          "key": "k",
+                          "size": 1234,
+                          "thumbnail": null,
+                          "width": 1280,
+                          "height": 720
+                        }
+                      ]
+                    },
+                    "links": []
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "id": 42,
+          "subject": "Passeio",
+          "content": "<p>Oi</p>",
+          "body": "<p>Oi</p>",
+          "created": "2026-01-02T10:00:00.000Z",
+          "entity": { "id": 7, "fullname": "School" },
+          "tags": [{ "id": 1, "name": "4B" }],
+          "medias": [
+            {
+              "id": 9,
+              "type": "IMAGE",
+              "uri": "https://example.com/y.jpg",
+              "original": "https://example.com/y-w1280.jpg",
+              "filename": "y.jpg",
+              "key": "k",
+              "size": 1234,
+              "thumbnail": null,
+              "width": 1280,
+              "height": 720
+            }
+          ],
+          "reports": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "an unknown message",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "message",
+        "args": { "id": 42 },
+        "exchanges": [{ "operation": "message", "variables": { "id": 42 }, "response": { "body": { "data": { "node": null } } } }],
+        "error": { "kind": "notFound" }
+      }
+    ]
+  },
+  {
+    "name": "rendered body and the reports of the inbox entity",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "message",
+        "args": { "entityId": 5, "id": 42 },
+        "exchanges": [
+          {
+            "operation": "entity-message",
+            "variables": { "entityId": 5, "id": 42 },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 5,
+                    "message": {
+                      "id": 42,
+                      "subject": "Menu",
+                      "content": "",
+                      "rendered": "<p>Hi</p>",
+                      "reports": {
+                        "nodes": [
+                          {
+                            "id": 3,
+                            "name": "Menu - Office",
+                            "results": {
+                              "nodes": [
+                                { "reportFieldId": 1, "entityId": 5, "name": "Drink", "type": "TEXT", "value": "Juice" },
+                                {
+                                  "reportFieldId": 2,
+                                  "entityId": 6,
+                                  "name": "Drink",
+                                  "type": "TEXT",
+                                  "value": "Someone else"
+                                },
+                                {
+                                  "reportFieldId": 3,
+                                  "entityId": 5,
+                                  "name": "Sides",
+                                  "type": "CHECK",
+                                  "value": "[\"Rice\",\"Beans\"]"
+                                },
+                                {
+                                  "reportFieldId": 4,
+                                  "entityId": 5,
+                                  "name": "Main",
+                                  "type": "SELECT",
+                                  "value": ["Chicken"]
+                                },
+                                { "reportFieldId": 5, "entityId": null, "name": "Note", "type": "TEXT", "value": null }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "id": 42,
+          "rendered": "<p>Hi</p>",
+          "body": "<p>Hi</p>",
+          "reports": [
+            {
+              "id": 3,
+              "name": "Menu - Office",
+              "results": [
+                { "reportFieldId": 1, "name": "Drink", "type": "TEXT", "value": ["Juice"] },
+                { "reportFieldId": 3, "value": ["Rice", "Beans"] },
+                { "reportFieldId": 4, "value": ["Chicken"] },
+                { "reportFieldId": 5, "entityId": null, "value": [] }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "a report that is the same for everyone, without a body",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "message",
+        "args": { "entityId": 5, "id": 42 },
+        "exchanges": [
+          {
+            "operation": "entity-message",
+            "variables": { "entityId": 5, "id": 42 },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 5,
+                    "message": {
+                      "id": 42,
+                      "subject": "Menu",
+                      "content": null,
+                      "rendered": null,
+                      "reports": {
+                        "nodes": [
+                          {
+                            "id": 3,
+                            "name": "Menu",
+                            "results": {
+                              "nodes": [
+                                {
+                                  "reportFieldId": 1,
+                                  "entityId": null,
+                                  "name": "Drink",
+                                  "type": "CHECK",
+                                  "value": ["Juice"]
+                                },
+                                {
+                                  "reportFieldId": 2,
+                                  "entityId": null,
+                                  "name": "Salad",
+                                  "type": "CHECK",
+                                  "value": ["Tomato", "Cabbage"]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "content": null,
+          "rendered": null,
+          "body": null,
+          "reports": [{ "results": [{ "value": ["Juice"] }, { "value": ["Tomato", "Cabbage"] }] }]
+        }
+      }
+    ]
+  },
+  {
+    "name": "a report with nothing for the inbox entity keeps every result",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "message",
+        "args": { "entityId": 5, "id": 42 },
+        "exchanges": [
+          {
+            "operation": "entity-message",
+            "variables": { "entityId": 5, "id": 42 },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 5,
+                    "message": {
+                      "id": 42,
+                      "reports": {
+                        "nodes": [
+                          {
+                            "id": 3,
+                            "name": "Menu",
+                            "results": {
+                              "nodes": [{ "reportFieldId": 1, "entityId": 6, "name": "Drink", "type": "TEXT", "value": "Juice" }]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": { "reports": [{ "results": [{ "reportFieldId": 1, "entityId": 6 }] }] }
+      }
+    ]
+  },
+  {
+    "name": "falls back to the plain query: rejected query",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "message",
+        "args": { "entityId": 5, "id": 42 },
+        "exchanges": [
+          {
+            "operation": "entity-message",
+            "variables": { "entityId": 5, "id": 42 },
+            "response": { "status": 400, "body": { "errors": [{ "message": "Invalid request" }] } }
+          },
+          {
+            "operation": "message",
+            "variables": { "id": 42 },
+            "response": { "body": { "data": { "node": { "id": 42, "content": "c" } } } }
+          }
+        ],
+        "result": { "id": 42, "content": "c" }
+      }
+    ]
+  },
+  {
+    "name": "falls back to the plain query: data of another shape",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "message",
+        "args": { "entityId": 5, "id": 42 },
+        "exchanges": [
+          {
+            "operation": "entity-message",
+            "variables": { "entityId": 5, "id": 42 },
+            "response": { "body": { "data": { "node": { "id": 5, "message": { "id": "not-a-number" } } } } }
+          },
+          {
+            "operation": "message",
+            "variables": { "id": 42 },
+            "response": { "body": { "data": { "node": { "id": 42, "content": "c" } } } }
+          }
+        ],
+        "result": { "id": 42, "content": "c" }
+      }
+    ]
+  },
+  {
+    "name": "falls back to the plain query: no message",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "message",
+        "args": { "entityId": 5, "id": 42 },
+        "exchanges": [
+          {
+            "operation": "entity-message",
+            "variables": { "entityId": 5, "id": 42 },
+            "response": { "body": { "data": { "node": { "id": 5, "message": null } } } }
+          },
+          {
+            "operation": "message",
+            "variables": { "id": 42 },
+            "response": { "body": { "data": { "node": { "id": 42, "content": "c" } } } }
+          }
+        ],
+        "result": { "id": 42, "content": "c" }
+      }
+    ]
+  },
+  {
+    "name": "falls back to the plain query: no entity",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "message",
+        "args": { "entityId": 5, "id": 42 },
+        "exchanges": [
+          {
+            "operation": "entity-message",
+            "variables": { "entityId": 5, "id": 42 },
+            "response": { "body": { "data": { "node": null } } }
+          },
+          {
+            "operation": "message",
+            "variables": { "id": 42 },
+            "response": { "body": { "data": { "node": { "id": 42, "content": "c" } } } }
+          }
+        ],
+        "result": { "id": 42, "content": "c" }
+      }
+    ]
+  },
+  {
+    "name": "an expired session does not fall back",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "message",
+        "args": { "entityId": 5, "id": 42 },
+        "exchanges": [
+          {
+            "operation": "entity-message",
+            "variables": { "entityId": 5, "id": 42 },
+            "response": { "status": 401, "body": { "errors": [{ "message": "Not authorized" }] } }
+          }
+        ],
+        "error": { "kind": "unauthorized" }
+      }
+    ]
+  },
+  {
+    "name": "a gateway error does not fall back",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "message",
+        "args": { "entityId": 5, "id": 42 },
+        "exchanges": [
+          {
+            "operation": "entity-message",
+            "variables": { "entityId": 5, "id": 42 },
+            "response": { "status": 502, "text": "<html>bad gateway</html>" }
+          }
+        ],
+        "error": { "kind": "httpStatus", "status": 502 }
+      }
+    ]
+  }
+]

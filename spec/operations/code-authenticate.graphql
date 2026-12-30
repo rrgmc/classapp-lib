@@ -1,0 +1,16 @@
+# Logs in with a one-time code.
+# docs/API.md §3.4.
+mutation codeAuthenticate($input: CodeAuthenticateInput!) {
+  codeAuthenticate(input: $input) {
+    user {
+      id: dbId
+      language
+      isMaster
+      hasPassword
+      oauthProvider {
+        accessToken
+        refreshToken
+      }
+    }
+  }
+}

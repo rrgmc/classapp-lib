@@ -1,0 +1,15 @@
+# The message labels of the entity's organization.
+# docs/API.md §5.2.
+query EntityLabelsQuery($entityId: ID!, $limit: Int) {
+  node(id: $entityId) {
+    ... on Entity {
+      id: dbId
+      organization {
+        id: dbId
+        labels(limit: $limit) {
+          nodes { id: dbId title color }
+        }
+      }
+    }
+  }
+}

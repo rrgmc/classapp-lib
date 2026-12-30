@@ -1,0 +1,139 @@
+[
+  {
+    "name": "label",
+    "message": {
+      "summary": "Lanche da semana",
+      "label": { "id": 1, "title": "Alimentação" },
+      "entity": { "id": 2, "fullname": "Cantina" }
+    },
+    "category": "routine",
+    "rule": "meals"
+  },
+  {
+    "name": "label without accents",
+    "message": { "summary": "Lanche", "label": { "id": 1, "title": "ALIMENTACAO" }, "entity": { "id": 2, "fullname": "Cantina" } },
+    "category": "routine",
+    "rule": "meals"
+  },
+  {
+    "name": "a label must match whole",
+    "message": {
+      "summary": "Lanche",
+      "label": { "id": 1, "title": "Alimentação especial" },
+      "entity": { "id": 2, "fullname": "Cantina" }
+    },
+    "category": "important",
+    "rule": null
+  },
+  {
+    "name": "summary contains",
+    "message": {
+      "summary": "Novo Cardápio de outubro",
+      "label": { "id": 1, "title": "" },
+      "entity": { "id": 2, "fullname": "Secretaria" }
+    },
+    "category": "routine",
+    "rule": "menu"
+  },
+  {
+    "name": "summary starts with",
+    "message": {
+      "summary": "Rotina do dia 12/09",
+      "label": { "id": 1, "title": "Rotina" },
+      "entity": { "id": 2, "fullname": "Professora" }
+    },
+    "category": "routine",
+    "rule": "daily routine"
+  },
+  {
+    "name": "summary starts with, trimmed",
+    "message": {
+      "summary": "  RELATORIO diário",
+      "label": { "id": 1, "title": "Rotina" },
+      "entity": { "id": 2, "fullname": "Professora" }
+    },
+    "category": "routine",
+    "rule": "daily routine"
+  },
+  {
+    "name": "a prefix in the middle does not match",
+    "message": {
+      "summary": "Passeio e rotina",
+      "label": { "id": 1, "title": "Rotina" },
+      "entity": { "id": 2, "fullname": "Professora" }
+    },
+    "category": "important",
+    "rule": null
+  },
+  {
+    "name": "an important rule wins",
+    "message": {
+      "summary": "Rotina - URGENTE: febre",
+      "label": { "id": 1, "title": "Rotina" },
+      "entity": { "id": 2, "fullname": "Professora" }
+    },
+    "category": "important",
+    "rule": "marked urgent"
+  },
+  {
+    "name": "no rule matches",
+    "message": { "summary": "Reunião de pais", "label": { "id": 1, "title": "" }, "entity": { "id": 2, "fullname": "Direção" } },
+    "category": "important",
+    "rule": null
+  },
+  {
+    "name": "no label and no sender",
+    "message": { "summary": "Oi", "label": null, "entity": null },
+    "category": "important",
+    "rule": null
+  },
+  {
+    "name": "the first matching rule is named",
+    "rules": { "important": [], "routine": [{ "name": "a", "labelIds": [1] }, { "name": "b", "labelIds": [1] }] },
+    "message": { "summary": "Summary", "label": { "id": 1, "title": "Label" }, "entity": { "id": 2, "fullname": "Sender" } },
+    "category": "routine",
+    "rule": "a"
+  },
+  {
+    "name": "sender contains",
+    "rules": { "important": [], "routine": [{ "name": "r", "senders": ["end"] }] },
+    "message": { "summary": "Summary", "label": { "id": 1, "title": "Label" }, "entity": { "id": 2, "fullname": "Sender" } },
+    "category": "routine",
+    "rule": "r"
+  },
+  {
+    "name": "every field must match",
+    "rules": { "important": [], "routine": [{ "name": "r", "labelIds": [1], "senderIds": [3] }] },
+    "message": { "summary": "Summary", "label": { "id": 1, "title": "Label" }, "entity": { "id": 2, "fullname": "Sender" } },
+    "category": "important",
+    "rule": null
+  },
+  {
+    "name": "every field matches",
+    "rules": { "important": [], "routine": [{ "name": "r", "labelIds": [1], "senderIds": [3, 2] }] },
+    "message": { "summary": "Summary", "label": { "id": 1, "title": "Label" }, "entity": { "id": 2, "fullname": "Sender" } },
+    "category": "routine",
+    "rule": "r"
+  },
+  {
+    "name": "a rule without fields never matches",
+    "rules": { "important": [], "routine": [{ "name": "r" }] },
+    "message": { "summary": "Summary", "label": { "id": 1, "title": "Label" }, "entity": { "id": 2, "fullname": "Sender" } },
+    "category": "important",
+    "rule": null
+  },
+  {
+    "name": "a missing label has the id 0",
+    "rules": { "important": [], "routine": [{ "name": "r", "labelIds": [0] }] },
+    "message": { "summary": "Summary", "label": null, "entity": { "id": 2, "fullname": "Sender" } },
+    "category": "routine",
+    "rule": "r"
+  },
+  {
+    "name": "a missing list is empty",
+    "rules": { "important": [] },
+    "message": { "summary": "Summary", "label": { "id": 1, "title": "Label" }, "entity": { "id": 2, "fullname": "Sender" } },
+    "category": "important",
+    "rule": null
+  }
+]

@@ -1,0 +1,183 @@
+[
+  {
+    "name": "one page of the feed",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "momentsPage",
+        "args": { "entityId": 5, "limit": 2, "offset": 4 },
+        "exchanges": [
+          {
+            "operation": "entity-moments",
+            "variables": {
+              "entityId": 5,
+              "limit": 2,
+              "offset": 4,
+              "search": "",
+              "orderBy": [{ "column": "CREATED", "direction": "DESC" }]
+            },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 5,
+                    "moments": {
+                      "nodes": [
+                        {
+                          "id": 11,
+                          "created": "2026-01-02T10:00:00.000Z",
+                          "content": "<p>Day #trip</p>",
+                          "type": "MOMENT",
+                          "entity": { "id": 3, "fullname": "School" },
+                          "reaction": { "type": "LIKE" },
+                          "reactions": { "totalCount": 4 },
+                          "medias": {
+                            "nodes": [
+                              {
+                                "id": 1,
+                                "mimetype": "image/jpeg",
+                                "uri": "u",
+                                "original": "o",
+                                "thumbnail": null,
+                                "origName": "a.jpg",
+                                "width": 800,
+                                "height": 600
+                              },
+                              { "id": 2, "mimetype": "video/mp4", "uri": "v", "thumbnail": "t" }
+                            ]
+                          }
+                        },
+                        { "id": 12, "reaction": null, "reactions": { "totalCount": 0 }, "medias": { "nodes": [] } }
+                      ],
+                      "pageInfo": { "hasPreviousPage": true, "hasNextPage": true }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "moments": [
+            {
+              "id": 11,
+              "created": "2026-01-02T10:00:00.000Z",
+              "content": "<p>Day #trip</p>",
+              "entity": { "id": 3, "fullname": "School" },
+              "liked": true,
+              "likes": 4,
+              "medias": [
+                {
+                  "id": 1,
+                  "mimetype": "image/jpeg",
+                  "uri": "u",
+                  "original": "o",
+                  "thumbnail": null,
+                  "origName": "a.jpg",
+                  "width": 800,
+                  "height": 600
+                },
+                { "id": 2, "mimetype": "video/mp4", "uri": "v", "original": null, "thumbnail": "t" }
+              ]
+            },
+            { "id": 12, "content": null, "liked": false, "likes": 0, "medias": [] }
+          ],
+          "pageInfo": { "hasPreviousPage": true, "hasNextPage": true }
+        }
+      }
+    ]
+  },
+  {
+    "name": "a search",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "momentsPage",
+        "args": { "entityId": 5, "limit": 2, "offset": 4, "search": "trip" },
+        "exchanges": [
+          {
+            "operation": "entity-moments",
+            "variables": {
+              "entityId": 5,
+              "limit": 2,
+              "offset": 4,
+              "search": "trip",
+              "orderBy": [{ "column": "CREATED", "direction": "DESC" }]
+            },
+            "response": {
+              "body": {
+                "data": {
+                  "node": { "id": 5, "moments": { "nodes": [], "pageInfo": { "hasPreviousPage": true, "hasNextPage": false } } }
+                }
+              }
+            }
+          }
+        ],
+        "result": { "moments": [] }
+      }
+    ]
+  },
+  {
+    "name": "the feed of an unknown entity",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "momentsPage",
+        "args": { "entityId": 5, "limit": 2, "offset": 4 },
+        "exchanges": [
+          {
+            "operation": "entity-moments",
+            "variables": {
+              "entityId": 5,
+              "limit": 2,
+              "offset": 4,
+              "search": "",
+              "orderBy": [{ "column": "CREATED", "direction": "DESC" }]
+            },
+            "response": { "body": { "data": { "node": null } } }
+          }
+        ],
+        "error": { "kind": "notFound" }
+      }
+    ]
+  },
+  {
+    "name": "the feed needs an entity",
+    "token": "tok-test",
+    "steps": [{ "call": "momentsPage", "args": { "entityId": 0 }, "exchanges": [], "error": { "kind": "invalidArgument" } }]
+  },
+  {
+    "name": "like",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "setMomentLiked",
+        "args": { "entityId": 5, "momentId": 11, "liked": true },
+        "exchanges": [
+          {
+            "operation": "create-reaction",
+            "variables": { "input": { "messageId": 11, "entityId": 5, "type": "LIKE" } },
+            "response": { "body": { "data": { "createReaction": { "clientMutationId": null } } } }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "take back a like",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "setMomentLiked",
+        "args": { "entityId": 5, "momentId": 11, "liked": false },
+        "exchanges": [
+          {
+            "operation": "delete-reaction",
+            "variables": { "input": { "messageId": 11, "entityId": 5 } },
+            "response": { "body": { "data": { "deleteReaction": { "clientMutationId": null } } } }
+          }
+        ]
+      }
+    ]
+  }
+]

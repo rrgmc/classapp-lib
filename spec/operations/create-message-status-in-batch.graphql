@@ -1,0 +1,7 @@
+# Deletes messages.
+# docs/API.md §5.5.
+mutation createMessageStatusInBatch($input: CreateMessageStatusInBatchInput!) {
+  createMessageStatusInBatch(input: $input) {
+    clientMutationId
+  }
+}
