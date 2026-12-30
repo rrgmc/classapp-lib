@@ -8,6 +8,8 @@ folder per language, all built on the same specification.
 - `tools/gen`: copies the documents into each library.
 - `go/`: `classapp` (client) and `triage`. The Go module is the repository root, so that
   one `vX.Y.Z` tag versions every language.
+- `kotlin/`: a Gradle build of its own with the JVM libraries `classapp` and
+  `classapp-triage`. `jitpack.yml` must stay in the repository root.
 
 ## Commands
 
@@ -16,6 +18,7 @@ go run ./tools/gen    # after a change in spec/operations; commit the result
 gofmt -l go tools
 go vet ./...
 go test -race ./...
+(cd kotlin && ./gradlew build)
 ```
 
 ## Conventions
@@ -33,3 +36,5 @@ go test -race ./...
 - Go: errors start with `classapp:` or `triage:` and wrap with `%w`. Tests use
   `gotest.tools/v3`: `assert.NilError` and `assert.Assert` for preconditions, `assert.Check`
   for the rest.
+- Kotlin: every failure is a `ClassAppException`. No Android dependencies. A new `suspend`
+  call also goes into `BlockingClassAppClient`, which is for Java. JUnit 4 tests.

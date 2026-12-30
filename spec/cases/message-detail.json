@@ -271,6 +271,72 @@
     ]
   },
   {
+    "name": "report values of every shape",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "message",
+        "args": { "entityId": 5, "id": 42 },
+        "exchanges": [
+          {
+            "operation": "entity-message",
+            "variables": { "entityId": 5, "id": 42 },
+            "response": {
+              "body": {
+                "data": {
+                  "node": {
+                    "id": 5,
+                    "message": {
+                      "id": 42,
+                      "reports": {
+                        "nodes": [
+                          {
+                            "id": 3,
+                            "name": "Menu",
+                            "results": {
+                              "nodes": [
+                                { "reportFieldId": 1, "value": "" },
+                                { "reportFieldId": 2, "value": [] },
+                                { "reportFieldId": 3, "value": ["a", "", null, ["b"]] },
+                                { "reportFieldId": 4, "value": "[]" },
+                                { "reportFieldId": 5, "value": "[not a list" },
+                                { "reportFieldId": 6, "value": "[Note]" },
+                                { "reportFieldId": 7, "value": "[Note] Bring water" },
+                                { "reportFieldId": 8, "value": 42 },
+                                { "reportFieldId": 9, "value": true }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "reports": [
+            {
+              "results": [
+                { "value": [] },
+                { "value": [] },
+                { "value": ["a", "b"] },
+                { "value": [] },
+                { "value": ["[not a list"] },
+                { "value": ["[Note]"] },
+                { "value": ["[Note] Bring water"] },
+                { "value": ["42"] },
+                { "value": ["true"] }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
     "name": "falls back to the plain query: rejected query",
     "token": "tok-test",
     "steps": [

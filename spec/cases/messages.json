@@ -116,7 +116,12 @@
                       "nodes": [
                         { "id": 1, "unread": null, "label": null, "sentAt": null },
                         { "id": 2, "unread": 1 },
-                        { "id": 3, "unread": true }
+                        { "id": 3, "unread": true },
+                        { "id": 4, "unread": "0" },
+                        { "id": 5, "unread": "" },
+                        { "id": 6, "unread": "false" },
+                        { "id": 7, "unread": "no" },
+                        { "id": 8, "unread": "2026-01-02T03:04:05.000Z" }
                       ],
                       "pageInfo": { "hasPreviousPage": false, "hasNextPage": false }
                     }
@@ -130,7 +135,12 @@
           "messages": [
             { "id": 1, "unread": null, "label": null, "sentAt": null },
             { "id": 2, "unread": true },
-            { "id": 3, "unread": true }
+            { "id": 3, "unread": true },
+            { "id": 4, "unread": false },
+            { "id": 5, "unread": false },
+            { "id": 6, "unread": false },
+            { "id": 7, "unread": false },
+            { "id": 8, "unread": true }
           ]
         }
       }
@@ -444,6 +454,33 @@
           }
         ],
         "result": [{ "id": 1 }, { "id": 2 }, { "id": 3 }, { "id": 4 }, { "id": 5 }]
+      }
+    ]
+  },
+  {
+    "name": "a short page does not change the next offset",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "messages",
+        "args": { "entityId": 7, "limit": 3, "offset": 0 },
+        "exchanges": [
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 3, "offset": 0, "labelIds": [], "search": "" },
+            "response": {
+              "body": { "data": { "node": { "messages": { "nodes": [{ "id": 1 }, { "id": 2 }], "pageInfo": { "hasNextPage": true } } } } }
+            }
+          },
+          {
+            "operation": "entity-messages-rich",
+            "variables": { "entityId": 7, "limit": 3, "offset": 3, "labelIds": [], "search": "" },
+            "response": {
+              "body": { "data": { "node": { "messages": { "nodes": [{ "id": 4 }], "pageInfo": { "hasNextPage": false } } } } }
+            }
+          }
+        ],
+        "result": [{ "id": 1 }, { "id": 2 }, { "id": 4 }]
       }
     ]
   },

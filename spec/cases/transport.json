@@ -69,6 +69,17 @@
     ]
   },
   {
+    "name": "a successful status other than 200",
+    "token": "tok-test",
+    "steps": [
+      {
+        "call": "viewer",
+        "exchanges": [{ "operation": "viewer", "response": { "status": 202, "body": { "data": { "viewer": { "id": 1 } } } } }],
+        "error": { "kind": "httpStatus", "status": 202 }
+      }
+    ]
+  },
+  {
     "name": "status 200 without JSON",
     "token": "tok-test",
     "steps": [

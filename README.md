@@ -6,7 +6,7 @@ school-communication API, in several programming languages.
 | Language | Status | Source |
 | --- | --- | --- |
 | Go | Available | [`go/`](go) ([README](go/README.md)) |
-| Java/Kotlin | Planned | |
+| Java/Kotlin | Available | [`kotlin/`](kotlin) ([README](kotlin/README.md)) |
 | Swift | Planned | |
 | C++ | Maybe later | |
 
@@ -29,6 +29,7 @@ school-communication API, in several programming languages.
 go run ./tools/gen    # after a change in spec/operations
 go vet ./...
 go test -race ./...
+(cd kotlin && ./gradlew build)
 ```
 
 ## Author
