@@ -119,23 +119,23 @@ func (s *server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	_, _ = w.Write([]byte(`{"data":` + data + `}`))
 }
 
-func run(t *testing.T, s *server) (bool, string) {
+func run(t *testing.T, s *server) (string, error) {
 	t.Helper()
 	s.t = t
 	ts := httptest.NewServer(s)
 	defer ts.Close()
 	var out bytes.Buffer
-	ok := Run(context.Background(), &out, "Bearer tok-test\n", 200, classapp.WithEndpoint(ts.URL))
+	err := Run(context.Background(), &out, "tok-test", 200, classapp.WithEndpoint(ts.URL))
 	report := out.String()
 	for _, private := range []string{"Private", "example.com", "123456789", "555000111", "1002", "tok-test"} {
 		assert.Check(t, !strings.Contains(report, private), "the report has %q:\n%s", private, report)
 	}
-	return ok, report
+	return report, err
 }
 
 func TestRun(t *testing.T) {
-	ok, report := run(t, &server{})
-	assert.Check(t, ok, report)
+	report, err := run(t, &server{})
+	assert.Check(t, err, report)
 	for _, want := range []string{
 		"ok    unread messages: 1 unread",
 		"ok    messages: 2 messages, 0 without an id or a date, 0 repeated",
@@ -159,7 +159,6 @@ func TestRunFindsProblems(t *testing.T) {
 		server server
 		want   string
 	}{
-		{"expired token", server{status: 401}, "FAIL  viewer: the server rejected the token"},
 		{"gateway error", server{status: 502}, "FAIL  viewer: HTTP status 502\n"},
 		{"rejected fields", server{rejectRich: true}, "FAIL  extra message fields: the server rejected the query: Cannot query <number> of <email>"},
 		{"unreadable fields", server{breakRich: true}, "FAIL  fields of listed messages: the client could not read the response"},
@@ -171,11 +170,17 @@ func TestRunFindsProblems(t *testing.T) {
 		{"changed read state", server{unreadAfter: empty}, "FAIL  nothing changed: 1 messages are no longer unread"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
-			ok, report := run(t, &tt.server)
-			assert.Check(t, !ok)
+			report, err := run(t, &tt.server)
+			assert.Check(t, cmp.ErrorIs(err, ErrFailed))
 			assert.Check(t, cmp.Contains(report, tt.want))
 		})
 	}
+}
+
+func TestRunWithAnExpiredToken(t *testing.T) {
+	report, err := run(t, &server{status: 401})
+	assert.Check(t, cmp.ErrorIs(err, classapp.ErrUnauthorized))
+	assert.Check(t, cmp.Equal(report, ""))
 }
 
 func TestOnlyQueriesAreSent(t *testing.T) {

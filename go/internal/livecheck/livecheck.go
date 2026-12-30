@@ -33,28 +33,29 @@ type checker struct {
 	failed int
 }
 
+// ErrFailed reports that at least one check failed. The report says which.
+var ErrFailed = errors.New("some checks failed")
+
 // Run checks every inbox of the user of token, looking at up to scan messages of
-// each, and writes the report to w. It returns whether nothing failed.
-func Run(ctx context.Context, w io.Writer, token string, scan int, opts ...classapp.Option) bool {
+// each, and writes the report to w. When the server rejects the token, it returns
+// classapp.ErrUnauthorized and writes nothing.
+func Run(ctx context.Context, w io.Writer, token string, scan int, opts ...classapp.Option) error {
 	rec := &recorder{next: http.DefaultTransport}
-	token = strings.TrimPrefix(strings.TrimSpace(token), "Bearer ")
 	opts = append(slices.Clone(opts),
 		classapp.WithHTTPClient(&http.Client{Transport: rec, Timeout: 30 * time.Second}))
-	c := &checker{w: w, rec: rec, scan: scan}
-	var err error
-	if c.client, err = classapp.New(token, opts...); err != nil {
-		c.fail("client", err)
-		return false
+	client, err := classapp.New(token, opts...)
+	if err != nil {
+		return err
 	}
+	c := &checker{w: w, client: client, rec: rec, scan: scan}
 
-	viewer, err := c.client.Viewer(ctx)
+	viewer, err := client.Viewer(ctx)
 	if errors.Is(err, classapp.ErrUnauthorized) {
-		c.result("FAIL", "viewer", "the server rejected the token: it is wrong or has expired")
-		return false
+		return classapp.ErrUnauthorized
 	}
 	if err != nil {
 		c.fail("viewer", err)
-		return false
+		return ErrFailed
 	}
 	c.expect("viewer", viewer.ID != 0 && len(viewer.Entities) > 0, "%d inboxes", len(viewer.Entities))
 	for i, entity := range viewer.Entities {
@@ -63,11 +64,11 @@ func Run(ctx context.Context, w io.Writer, token string, scan int, opts ...class
 	}
 
 	if c.failed > 0 {
-		fmt.Fprintf(w, "\n%d checks failed.\n", c.failed)
-		return false
+		fmt.Fprintf(w, "\nChecks that failed: %d.\n", c.failed)
+		return ErrFailed
 	}
 	fmt.Fprintln(w, "\nEvery check passed. A note is something this account could not confirm.")
-	return true
+	return nil
 }
 
 func (c *checker) inbox(ctx context.Context, entityID int64) {

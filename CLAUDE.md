@@ -31,6 +31,9 @@ go run ./go/cmd/classapp-check    # read-only check with a real account; the use
 - Never commit credentials, tokens or personal data: no real names, schools, ids, emails or
   phone numbers. Use placeholders such as `123456789` and `ana@example.com`. The web
   `client_id` is ClassApp's public one and is committed on purpose.
+- Checks against the real server, in any language, read the access token from
+  `local/classapp-token`: one line of text, ignored by git. `classapp-check` logs in and
+  writes it. Never print or commit it, and never send mutations in such a check.
 - Never hard-code entity or label ids: they differ per account.
 - `Package.swift` must go in the repository root when Swift is added: Swift Package Manager
   does not find it elsewhere.

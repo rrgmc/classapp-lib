@@ -93,22 +93,23 @@ package examples show both ways. The library stores no credentials.
 
 ## Checking against the real server
 
-`classapp-check` runs the read operations with your account and reports what works:
+`classapp-check` runs the read operations with your account and reports what works.
+Run it in the repository root, in a macOS or Linux terminal:
 
 ```sh
-read -rs CLASSAPP_TOKEN && export CLASSAPP_TOKEN    # paste the token, press Enter
-go run ./go/cmd/classapp-check                      # in the repository root
-unset CLASSAPP_TOKEN
+go run ./go/cmd/classapp-check
 ```
 
-The token is what the web app sends after `Authorization: Bearer`. To find it, sign
-in to the web app, open the network tab of the browser's developer tools and
-select a `graphql` request. It gives access to the account, so do not share it.
+It asks for your email and password, and for the code that ClassApp sends by email
+when the account needs one. It saves only the access token, as one line of text in
+`local/classapp-token`, and uses it until it expires. Git ignores that folder, and
+only you can read the file. The token gives access to your account, so do not share
+it. To forget it, delete the file. `-token-file` sets another place.
 
-The command changes nothing: it refuses to send mutations, opens only messages that
-are already read, and compares the unread messages before and after. The report has
-no names, ids or message text. `-scan` sets how many messages of each inbox it
-looks at (200).
+Apart from logging in, the command changes nothing: it refuses to send mutations,
+opens only messages that are already read, and compares the unread messages before
+and after. The report has no names, ids or message text. `-scan` sets how many
+messages of each inbox it looks at (200).
 
 ## Changes from `classapputil`
 
