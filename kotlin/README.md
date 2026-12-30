@@ -90,6 +90,9 @@ Every failure is a `ClassAppException`, except a wrong argument, which is an
   `unread` belong to the recipient entity, so all guardians of a student share
   them. Use `unreadMessageIds`.
 - **`uri` of an image is a low-resolution version.** Use `displayUri`.
+- **Pictures can be inside the text.** They are `<img>` elements in `body`, not in
+  `medias`, so an HTML-to-text conversion loses them. See
+  [`docs/API.md`](../docs/API.md) §10.4 for how to load them.
 - **A message may have no body.** One that carries only a report, such as a menu,
   has an empty `body`: show its `reports`.
 - **Status changes are sent in batches of 50.** When one fails, the earlier ones
