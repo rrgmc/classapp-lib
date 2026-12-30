@@ -19,6 +19,7 @@ gofmt -l go tools
 go vet ./...
 go test -race ./...
 (cd kotlin && ./gradlew build)
+go run ./go/cmd/classapp-check    # read-only check with a real account; the user runs it
 ```
 
 ## Conventions
