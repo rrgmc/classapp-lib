@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-30
+
+### Added
+
+- Swift client with the same functions (`ClassApp`), for macOS 13 and iOS 16 or later. It uses
+  `async`/`await` and has no dependencies. Swift Package Manager installs it from this repository.
+- Triage rules for Swift (`ClassAppTriage`), which read and write the same JSON rules files as the
+  other languages.
+
+### Fixed
+
+- Kotlin and Java: the login calls of a client that already has a token no longer send it. A wrong
+  password there is now a `GraphQLException` instead of an `UnauthorizedException`.
+
 ## [0.1.0] - 2026-12-30
 
 ### Added
