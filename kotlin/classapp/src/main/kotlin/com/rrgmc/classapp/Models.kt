@@ -251,9 +251,14 @@ public data class MessagesPage(val messages: List<Message>, val pageInfo: PageIn
 public enum class MessageFolder(internal val wire: String) {
     /** What the logged-in user has not read. */
     UNREAD("UNREAD_BY_NTF"),
-    SCHEDULED("SCHEDULED"),
+
+    /** What the logged-in user has read. */
+    READ("READ"),
     SENT("SENT"),
     RECEIVED("RECEIVED"),
+
+    /** The archived messages, which a listing without a folder leaves out. */
+    ARCHIVED("ARCHIVE"),
     DELETED("DELETED"),
 }
 

@@ -155,7 +155,7 @@ func (c *checker) messages(ctx context.Context, entityID int64) []classapp.Messa
 // folders lists one message of the folders that have no check of their own.
 func (c *checker) folders(ctx context.Context, entityID int64) {
 	for _, folder := range []classapp.MessageFolder{
-		classapp.FolderReceived, classapp.FolderSent, classapp.FolderScheduled, classapp.FolderDeleted,
+		classapp.FolderRead, classapp.FolderReceived, classapp.FolderSent, classapp.FolderArchived, classapp.FolderDeleted,
 	} {
 		name := "folder " + string(folder)
 		page, _, err := c.client.MessagesPage(ctx, classapp.ListOptions{EntityID: entityID, Folder: folder, Limit: 1})
@@ -432,8 +432,8 @@ func pictures(html string) string {
 	return strings.Join(parts, " + ")
 }
 
-// surveyTypes adds the JSON types of the poll fields whose types docs/API.md
-// §5.4.2 calls unconfirmed.
+// surveyTypes adds the JSON types of the poll fields that docs/API.md §5.4.2 does
+// not know for every kind of poll.
 func surveyTypes(types map[string]map[string]bool, calls []call) {
 	for _, call := range calls {
 		var data struct {
