@@ -1,6 +1,6 @@
 # <img src="docs/icon.svg" alt="classapp-lib icon: a message bubble with code braces around three dots, one per language" width="48" align="absmiddle"> classapp-lib
 
-Unofficial Go, Kotlin and Java client libraries for
+Unofficial Go, Kotlin, Java and Swift client libraries for
 [ClassApp](https://www.classapp.com.br), the app that Brazilian schools use to
 send messages, polls and photos to families.
 
@@ -32,7 +32,7 @@ program decides where to keep the token.
 | --- | --- | --- |
 | Go | Available | [`go/`](go) ([README](go/README.md)) |
 | Kotlin and Java | Available, for Android and other JVM programs | [`kotlin/`](kotlin) ([README](kotlin/README.md)) |
-| Swift | Planned | |
+| Swift | Available, for macOS 13 and iOS 16 or later | [`swift/`](swift) ([README](swift/README.md)) |
 | C++ | Maybe later | |
 
 Every library has the same functions, sends the same queries and passes the same
@@ -42,7 +42,7 @@ test cases. One version number covers them all: see the
 
 ## Quick start
 
-Both examples print the important messages of the first inbox. They need an access
+The examples print the important messages of the first inbox. They need an access
 token, which the login functions return. The README of each library describes
 logging in, errors and the behavior of the API that is easy to miss.
 
@@ -125,6 +125,26 @@ suspend fun printImportant(token: String) {
 Java programs use [`BlockingClassAppClient`](kotlin/README.md#java), which needs no
 coroutines.
 
+### Swift
+
+Add the package `https://github.com/rrgmc/classapp-lib` with the products `ClassApp`
+and, optionally, `ClassAppTriage`.
+
+```swift
+import ClassApp
+import ClassAppTriage
+
+func printImportant(token: String) async throws {
+    let client = ClassAppClient(token: token)
+    guard let inbox = try await client.viewer().entities.first?.id else { return }
+    let rules = TriageConfig.default
+    for try await message in client.messages(entityID: inbox)
+    where rules.classify(message).category == .important {
+        print(message.id, message.summary)
+    }
+}
+```
+
 ## Documentation
 
 - [`docs/API.md`](docs/API.md): the API, with everything found out about it so
@@ -139,14 +159,16 @@ To add a library for another language, start with `docs/API.md` and `spec/`.
 ## Development
 
 The Go module is the repository root. The Kotlin libraries have a Gradle build of
-their own in `kotlin/`, which needs JDK 17 or later. The tests use a stub server, so
-they need no ClassApp account.
+their own in `kotlin/`, which needs JDK 17 or later. The Swift package is also the
+repository root; it needs a Mac with Swift 6.0 or later. The tests use a stub server,
+so they need no ClassApp account.
 
 ```sh
 go run ./tools/gen    # after a change in spec/operations
 go vet ./...
 go test -race ./...
 (cd kotlin && ./gradlew build)
+swift test
 ```
 
 ## License

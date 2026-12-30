@@ -12,3 +12,7 @@ components:
     language: other
     path: kotlin jitpack.yml
     build: cd kotlin && ./gradlew build
+  - name: swift             # Swift packages for macOS and iOS, not an app
+    language: other
+    path: swift Package.swift
+    build: swift build

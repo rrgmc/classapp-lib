@@ -10,6 +10,9 @@ folder per language, all built on the same specification.
   one `vX.Y.Z` tag versions every language.
 - `kotlin/`: a Gradle build of its own with the JVM libraries `classapp` and
   `classapp-triage`. `jitpack.yml` must stay in the repository root.
+- `swift/`: the Swift modules `ClassApp` and `ClassAppTriage`, for macOS 13 and iOS 16.
+  `Package.swift` must stay in the repository root: Swift Package Manager does not find it
+  elsewhere.
 
 ## Commands
 
@@ -19,6 +22,7 @@ gofmt -l go tools
 go vet ./...
 go test -race ./...
 (cd kotlin && ./gradlew build)
+swift test    # on a Mac
 go run ./go/cmd/classapp-check    # read-only check with a real account; the user runs it
 ```
 
@@ -35,10 +39,12 @@ go run ./go/cmd/classapp-check    # read-only check with a real account; the use
   `local/classapp-token`: one line of text, ignored by git. `classapp-check` logs in and
   writes it. Never print or commit it, and never send mutations in such a check.
 - Never hard-code entity or label ids: they differ per account.
-- `Package.swift` must go in the repository root when Swift is added: Swift Package Manager
-  does not find it elsewhere.
 - Go: errors start with `classapp:` or `triage:` and wrap with `%w`. Tests use
   `gotest.tools/v3`: `assert.NilError` and `assert.Assert` for preconditions, `assert.Check`
   for the rest.
 - Kotlin: every failure is a `ClassAppException`. No Android dependencies. A new `suspend`
   call also goes into `BlockingClassAppClient`, which is for Java. JUnit 4 tests.
+- Swift: every failure is a `ClassAppError`, except `CancellationError`. No dependencies, and no
+  API newer than the minimum systems of `Package.swift`. Types are `Sendable`. No public type
+  may have the name of a common SwiftUI or standard type (hence `MessageLabel`). Tests use Swift
+  Testing.

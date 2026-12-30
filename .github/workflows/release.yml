@@ -45,8 +45,21 @@ jobs:
           VERSION: ${{ needs.check.outputs.version }}
         run: cd kotlin && ./gradlew build -PlibVersion="$VERSION"
 
+  # Component swift (packages for macOS and iOS): its build command and its tests. It attaches no
+  # file, since Swift Package Manager builds the libraries from the tag.
+  swift:
+    needs: check
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: swift build
+      - name: Test
+        run: swift test
+
   publish:
-    needs: [check, go, kotlin]
+    needs: [check, go, kotlin, swift]
     permissions:
       contents: write
     uses: RangelReale/personal-ai-rules/.github/workflows/release-publish.yml@v1.15.0
