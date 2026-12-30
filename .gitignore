@@ -2,6 +2,11 @@
 .idea/
 *.iml
 
+# Swift Package Manager (Package.swift is in the root)
+.build/
+.swiftpm/
+/Package.resolved
+
 # Worktrees and machine-local notes never get committed.
 .claude/worktrees/
 .claude/settings.local.json
