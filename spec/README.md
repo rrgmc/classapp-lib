@@ -94,7 +94,8 @@ Some results are not plain copies of a response:
 - **Message:** `unread` is a boolean, read loosely: `null`, `0`, `""`, `"0"`,
   `"false"` and `"no"` are false. So are `expired` and `deleted` of a poll.
 - **MessageDetail:** `body` is `rendered`, or `content` when that is empty. In
-  `reports`, `value` is a list of strings. The results are those of the inbox
+  `reports`, `value` is a list of strings: a string that holds a valid JSON list
+  is read as that list, and empty values are left out. The results are those of the inbox
   entity and the shared ones, or all of them when none belongs to that entity.
 - **Poll:** `id`, `name`, `options` (sorted by id), `maxChoices`, `deadline`,
   `expired`, `deleted`, `chosen` (the ids that this inbox chose) and `remaining`
