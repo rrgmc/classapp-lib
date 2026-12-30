@@ -32,6 +32,10 @@ go test -race ./...
 (cd kotlin && ./gradlew build)
 ```
 
+## License
+
+[MIT](LICENSE)
+
 ## Author
 
 Rangel Reale <realerangel@gmail.com>

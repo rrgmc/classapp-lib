@@ -97,3 +97,7 @@ package examples show both ways. The library stores no credentials.
 - The inbox is always required: there is no default entity, and the constants with
   account ids are gone.
 - An unknown entity returns `ErrNotFound` instead of an empty list.
+
+## License
+
+[MIT](../LICENSE)
