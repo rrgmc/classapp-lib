@@ -1,0 +1,52 @@
+# Managed by personal-rules (v1.15.0); /personal-rules:check compares it with the template.
+name: Release
+
+# Pushing a tag vX.Y.Z (or vX.Y.Z-rc.N, a prerelease) checks it and publishes the GitHub release of
+# a library: the changelog section as notes, no files (users build from the tag). To redo a failed
+# run, re-run its failed jobs.
+run-name: Release ${{ github.ref_name }}
+
+on:
+  push:
+    tags: ['v[0-9]*.[0-9]*.[0-9]*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    uses: RangelReale/personal-ai-rules/.github/workflows/release-check.yml@v1.15.0
+
+  # Component release jobs (see release-component-*.yml) go here; add each to publish's needs.
+
+  # Component kotlin (JVM libraries): its build command with the tag's version. It attaches no
+  # file, since JitPack builds the libraries from the tag, also with JDK 17.
+  kotlin:
+    needs: check
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: cd kotlin && ./gradlew build -PlibVersion="$VERSION"
+
+  publish:
+    needs: [check, kotlin]
+    permissions:
+      contents: write
+    uses: RangelReale/personal-ai-rules/.github/workflows/release-publish.yml@v1.15.0
+    with:
+      tag: ${{ needs.check.outputs.tag }}
+      version: ${{ needs.check.outputs.version }}
+      prerelease: ${{ needs.check.outputs.prerelease }}
+      assets: false

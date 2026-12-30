@@ -121,3 +121,7 @@ messages of each inbox it looks at (200).
 ## License
 
 [MIT](../LICENSE)
+
+## Author
+
+Rangel Reale <realerangel@gmail.com>
