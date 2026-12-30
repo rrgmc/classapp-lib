@@ -1,3 +1,5 @@
+<img src="docs/icon.svg" alt="classapp-lib icon: a message bubble with code braces around three dots, one per language" width="96" align="right">
+
 # classapp-lib
 
 Client libraries for the [ClassApp](https://www.classapp.com.br)
